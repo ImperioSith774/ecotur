@@ -19,12 +19,9 @@ $sql = new Query();
 
 $id_perfil_operador = 0;
 try {
-    
-    if ($fila = $sql->query("SELECT id_perfil FROM V_Resumen_Operador WHERE id_usuario = :id", [":id" => $id_usuario_logueado])->fetch()) {
-        $id_perfil_operador = $fila['id_perfil'];
-    }
-
-    $_SESSION['id_perfil_operador'] = $id_perfil_operador; // Guardar para la API
+    $fila = $sql->query("SELECT id_perfil FROM V_Resumen_Operador WHERE id_usuario = :id", [":id" => $id_usuario_logueado])->fetch();
+    $id_perfil_operador = $fila['id_perfil'];
+    $_SESSION['id_perfil_operador'] = $id_perfil_operador;
 } catch (PDOException $e) {
     die("Error crítico al obtener el perfil del operador: " . $e->getMessage());
 }
@@ -91,7 +88,7 @@ try {
             </ul>
         </nav>
         <div class="sidebar-footer">
-            <a href="api/logout_operador.php">
+            <a href="logout.php">
                 <box-icon name='log-out' type='solid'></box-icon>
                 <span>Cerrar Sesión</span>
             </a>
