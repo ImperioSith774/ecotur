@@ -1,0 +1,521 @@
+:root {
+    --color-primario: #2c7873;
+    --color-secundario: #00a878;
+    --color-acento: #52b788;
+    --color-fondo: #f8f9fa;
+    --color-superficie: #ffffff;
+    --color-texto: #2d3436;
+    --color-texto-secundario: #636e72;
+    --color-borde: #ced4da;
+    --color-error: #e74c3c;
+    --sombra-suave: 0 4px 20px rgba(44, 120, 115, 0.08);
+    --radio-bordes: 15px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--color-superficie);
+    border-radius: var(--radio-bordes);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    overflow: hidden;
+    animation: fadeInUp 0.6s ease;
+}
+
+.error-banner {
+    background: #fee;
+    color: var(--color-error);
+    padding: 15px 20px;
+    border-left: 4px solid var(--color-error);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.not-found {
+    text-align: center;
+    padding: 80px 40px;
+    color: var(--color-texto-secundario);
+}
+
+.not-found i {
+    font-size: 5rem;
+    color: var(--color-borde);
+    margin-bottom: 20px;
+}
+
+/* Hero section con imagen */
+.hero-section {
+    position: relative;
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.2));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    padding: 30px;
+    width: 100%;
+}
+
+.tipo-badge {
+    display: inline-block;
+    background: var(--color-secundario);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-location {
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.95;
+}
+
+/* Contenido principal */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 30px;
+    padding: 40px;
+}
+
+.detalle-info {
+    animation: fadeIn 0.8s ease;
+}
+
+.operador-card {
+    background: var(--color-fondo);
+    padding: 20px;
+    border-radius: var(--radio-bordes);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    box-shadow: var(--sombra-suave);
+}
+
+.operador-card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-secundario);
+}
+
+.operador-info .nombre {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-texto);
+    margin-bottom: 5px;
+}
+
+.operador-info .rating {
+    color: var(--color-secundario);
+    font-weight: 600;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    color: var(--color-texto);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--color-secundario);
+}
+
+.descripcion-text {
+    line-height: 1.8;
+    color: var(--color-texto-secundario);
+    font-size: 1.05rem;
+    margin-bottom: 40px;
+}
+
+/* Reseñas */
+.resenas-container {
+    margin-top: 40px;
+}
+
+.resena-card {
+    background: var(--color-fondo);
+    padding: 20px;
+    border-radius: var(--radio-bordes);
+    margin-bottom: 15px;
+    box-shadow: var(--sombra-suave);
+}
+
+.resena-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.resena-rating {
+    color: #ffc107;
+    font-size: 1.1rem;
+}
+
+.resena-autor {
+    font-weight: 600;
+    color: var(--color-texto);
+}
+
+.resena-comentario {
+    color: var(--color-texto-secundario);
+    line-height: 1.6;
+}
+
+/* Sidebar de reserva */
+.reserva-sidebar {
+    position: sticky;
+    top: 20px;
+    animation: fadeIn 0.8s ease 0.2s backwards;
+}
+
+.precio-card {
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+    color: white;
+    padding: 30px;
+    border-radius: var(--radio-bordes);
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(44, 120, 115, 0.3);
+}
+
+.precio-valor {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.precio-descripcion {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.btn-reservar {
+    width: 100%;
+    padding: 18px;
+    background: var(--color-secundario);
+    color: white;
+    border: none;
+    border-radius: var(--radio-bordes);
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(0, 168, 120, 0.3);
+}
+
+.btn-reservar:hover {
+    background: var(--color-acento);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 168, 120, 0.4);
+}
+
+.btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: var(--color-texto-secundario);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radio-bordes);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+    width: 100%;
+    justify-content: center;
+}
+
+.btn-volver:hover {
+    background: var(--color-texto);
+    transform: translateY(-2px);
+}
+
+/* Modal de reserva */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: var(--color-superficie);
+    border-radius: var(--radio-bordes);
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideInUp 0.3s ease;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+    color: white;
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-close {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+    background: rgba(255,255,255,0.3);
+    transform: rotate(90deg);
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--color-texto);
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.form-group label i {
+    color: var(--color-primario);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--color-borde);
+    border-radius: calc(var(--radio-bordes) - 5px);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: var(--color-fondo);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-secundario);
+    background: var(--color-superficie);
+    box-shadow: 0 0 0 4px rgba(0, 168, 120, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.modal-footer {
+    padding: 20px 30px;
+    background: var(--color-fondo);
+    display: flex;
+    gap: 15px;
+}
+
+.btn-submit {
+    flex: 1;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+    color: white;
+    border: none;
+    border-radius: calc(var(--radio-bordes) - 5px);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(44, 120, 115, 0.4);
+}
+
+.btn-cancel {
+    padding: 16px 24px;
+    background: var(--color-texto-secundario);
+    color: white;
+    border: none;
+    border-radius: calc(var(--radio-bordes) - 5px);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background: var(--color-texto);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+
+    .reserva-sidebar {
+        position: static;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 0;
+    }
+
+    .container {
+        border-radius: 0;
+    }
+
+    .hero-section {
+        height: 300px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 10px;
+    }
+}
+
+.login-prompt {
+    text-align: center;
+    padding: 20px;
+    background: var(--color-fondo);
+    border-radius: var(--radio-bordes);
+    color: var(--color-texto-secundario);
+}
+
+.login-prompt a {
+    color: var(--color-secundario);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-prompt a:hover {
+    text-decoration: underline;
+}

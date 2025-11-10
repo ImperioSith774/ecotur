@@ -1,0 +1,109 @@
+:root {
+    /* Paleta unificada - Chocó Ecotur */
+    --color-primario: #2c7873;
+    --color-secundario: #00a878;
+    --color-acento: #52b788;
+    --color-fondo: #f8f9fa;
+    --color-superficie: #ffffff;
+    --color-texto: #2d3436;
+    --color-texto-secundario: #636e72;
+    --color-borde: #ced4da;
+    --color-error: #e74c3c;
+    --sombra-suave: 0 4px 20px rgba(44, 120, 115, 0.08);
+    --radio-bordes: 15px;
+}
+
+body {
+    background-color: var(--color-fondo);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    background-color: var(--color-superficie);
+    border-radius: var(--radio-bordes);
+    box-shadow: var(--sombra-suave);
+    text-align: center;
+}
+
+.login-header {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-primario);
+    margin-bottom: 10px;
+}
+
+.login-subtitulo {
+    color: var(--color-texto-secundario);
+    margin-bottom: 30px;
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 12px 15px 12px 45px;
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--color-texto);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-box input:focus {
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(44, 120, 115, 0.1);
+}
+
+.input-box box-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    fill: #aaa;
+    transition: all 0.3s ease;
+}
+
+.input-box input:focus + box-icon {
+    fill: var(--color-primario);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(44, 120, 115, 0.3);
+}
+
+.error-box {
+    color: var(--color-error);
+    background-color: rgba(231, 76, 60, 0.1);
+    border: 1px solid rgba(231, 76, 60, 0.2);
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}

@@ -1,0 +1,267 @@
+:root {
+    /* Paleta unificada - Chocó Ecotur */
+    --color-primario: #2c7873;
+    --color-secundario: #00a878;
+    --color-acento: #52b788;
+    --color-fondo: #f8f9fa;
+    --color-superficie: #ffffff;
+    --color-texto-principal: #2d3436;
+    --color-texto-secundario: #636e72;
+    --color-borde: #e9ecef;
+    --color-exito: #27ae60;
+    --color-error: #e74c3c;
+    --sombra-suave: 0 4px 20px rgba(44, 120, 115, 0.08);
+    --radio-bordes: 15px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    background-color: var(--color-fondo);
+    min-height: 100vh;
+}
+
+/* --- Sidebar (Barra Lateral Izquierda) --- */
+.sidebar {
+    width: 260px;
+    background-color: var(--color-superficie);
+    padding: 20px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    border-right: 1px solid var(--color-borde);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primario);
+    text-align: center;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.sidebar-nav {
+    flex-grow: 1;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+}
+
+.sidebar-nav li {
+    margin-bottom: 10px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-radius: var(--radio-bordes);
+    text-decoration: none;
+    color: var(--color-texto-secundario);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar-nav a box-icon {
+    margin-right: 12px;
+    fill: var(--color-texto-secundario);
+    transition: all 0.3s ease;
+}
+
+.sidebar-nav a.active {
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(44, 120, 115, 0.3);
+}
+
+.sidebar-nav a.active box-icon {
+    fill: #fff;
+}
+
+.sidebar-nav a:hover:not(.active) {
+    background-color: var(--color-fondo);
+    color: var(--color-primario);
+}
+
+.sidebar-nav a:hover:not(.active) box-icon {
+    fill: var(--color-primario);
+}
+
+.sidebar-footer {
+    padding-top: 20px;
+    border-top: 1px solid var(--color-borde);
+}
+
+/* --- Contenido Principal --- */
+.main-content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Cabecera Principal --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.main-header h1 {
+    font-size: 1.8rem;
+    color: var(--color-texto-principal);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.user-info .name {
+    font-weight: 600;
+    color: var(--color-texto-principal);
+}
+
+.user-info .role {
+    font-size: 0.85rem;
+    color: var(--color-texto-secundario);
+}
+
+/* --- Tarjeta de Reservas --- */
+.bookings-card {
+    background-color: var(--color-superficie);
+    border-radius: var(--radio-bordes);
+    box-shadow: var(--sombra-suave);
+    padding: 25px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-header h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-texto-principal);
+}
+
+.card-header .view-all {
+    font-size: 0.9rem;
+    color: var(--color-primario);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.card-header .view-all:hover {
+    color: var(--color-secundario);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.bookings-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.bookings-table th, .bookings-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-borde);
+    color: var(--color-texto-secundario);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.bookings-table th {
+    font-weight: 600;
+    color: var(--color-texto-principal);
+}
+
+.bookings-table td.turista {
+    font-weight: 500;
+    color: var(--color-texto-principal);
+}
+
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 0.8rem;
+}
+
+.status-pendiente {
+    background-color: rgba(255, 193, 7, 0.1);
+    color: #ffc107;
+}
+
+.no-reservas {
+    color: var(--color-texto-secundario);
+    text-align: center;
+    padding: 30px;
+}
+
+/* --- Botones de Acción --- */
+.acciones a {
+    display: inline-block;
+    padding: 8px 12px;
+    margin-right: 5px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.btn-aceptar {
+    background-color: var(--color-exito);
+    color: #fff;
+}
+
+.btn-aceptar:hover { 
+    opacity: 0.8; 
+    transform: translateY(-2px);
+}
+
+.btn-rechazar {
+    background-color: var(--color-error);
+    color: #fff;
+}
+
+.btn-rechazar:hover { 
+    opacity: 0.8; 
+    transform: translateY(-2px);
+}
