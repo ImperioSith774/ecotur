@@ -1,5 +1,5 @@
-<?php
 
+<?php
 session_start();
 
 if (!isset($_SESSION['id_usuario']) || $_SESSION['rol_usuario'] !== 'Operador') {
@@ -17,7 +17,6 @@ $inicial_operador = strtoupper(substr($nombre_operador, 0, 1));
 
 $sql = new Query();
 
-// 5. Lógica de Base de Datos: Obtener el ID del PERFIL del operador
 $id_perfil_operador = 0;
 try {
     
@@ -30,7 +29,6 @@ try {
     die("Error crítico al obtener el perfil del operador: " . $e->getMessage());
 }
 
-// 6. Lógica de Base de Datos: Buscar reservas PENDIENTES (HU04)
 $reservas_pendientes = [];
 try {
     $reservas_pendientes = $sql->query("SELECT 
@@ -60,12 +58,8 @@ try {
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
     <link href="public/css/panel_operador.css" rel="stylesheet">
-    <script>
-        const c = <?php echo json_encode($resultado_reservas) ?>;
-        console.log(c);
-    </script>
-    
 </head>
+
 <body>
 
     <aside class="sidebar">
@@ -78,7 +72,7 @@ try {
                     <box-icon type='solid' name='dashboard'></box-icon>
                     <span>Dashboard</span>
                 </a></li>
-                <li><a href="#">
+                <li><a href="mis_servicios.php">
                     <box-icon name='briefcase-alt-2' type='solid'></box-icon>
                     <span>Mis Servicios</span>
                 </a></li>
@@ -97,7 +91,7 @@ try {
             </ul>
         </nav>
         <div class="sidebar-footer">
-            <a href="logout.php">kkkko
+            <a href="api/logout_operador.php">
                 <box-icon name='log-out' type='solid'></box-icon>
                 <span>Cerrar Sesión</span>
             </a>
@@ -150,6 +144,12 @@ try {
                                     <td class="turista">
                                         <?= htmlspecialchars($reserva['nombre_turista']) ?><br>
                                         <small><?= htmlspecialchars($reserva['email_turista']) ?></small>
+                                        
+                                        <?php if (!empty($reserva['mensaje_turista'])): ?>
+                                            <div class="turista-mensaje">
+                                                <strong>Mensaje:</strong> "<?= htmlspecialchars($reserva['mensaje_turista']) ?>"
+                                            </div>
+                                        <?php endif; ?>
                                     </td>
                                     <td><?= htmlspecialchars($reserva['titulo_servicio']) ?></td>
                                     <td><?= htmlspecialchars(date("d/m/Y", strtotime($reserva['fecha_servicio']))) ?></td>
@@ -157,8 +157,11 @@ try {
                                         <span class="status-badge status-pendiente">Pendiente</span>
                                     </td>
                                     <td class="acciones">
-                                        <a href="api/procesar_reserva.php?accion=Confirmada&id=<?= $reserva['id_reserva'] ?>" class="btn-aceptar">Aceptar (RF_5)</a>
-                                        <a href="api/procesar_reserva.php?accion=Rechazada&id=<?= $reserva['id_reserva'] ?>" class="btn-rechazar">Rechazar (RF_5)</a>
+                                        <button 
+                                            class="btn-aceptar" 
+                                            onclick="abrirModal(<?= htmlspecialchars(json_encode($reserva)) ?>, 'aceptar')">
+                                            Ver Detalles
+                                        </button>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -168,6 +171,123 @@ try {
             </div>
         </section>
     </main>
+
+    <!-- Modal de Detalles de Reserva -->
+    <div id="modalReserva" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>
+                    <box-icon name='info-circle' type='solid'></box-icon>
+                    Detalles de la Reserva
+                </h2>
+                <button class="modal-close" onclick="cerrarModal()">×</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="info-group">
+                    <label>Turista:</label>
+                    <div class="value" id="modal-turista"></div>
+                </div>
+
+                <div class="info-group">
+                    <label>Email:</label>
+                    <div class="value" id="modal-email"></div>
+                </div>
+
+                <div class="info-group">
+                    <label>Servicio:</label>
+                    <div class="value" id="modal-servicio"></div>
+                </div>
+
+                <div class="info-group">
+                    <label>Fecha del Servicio:</label>
+                    <div class="value" id="modal-fecha"></div>
+                </div>
+
+                <div class="info-group" id="mensaje-container" style="display: none;">
+                    <label>Mensaje del Turista:</label>
+                    <div class="value" id="modal-mensaje"></div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-modal-cancelar" onclick="cerrarModal()">
+                    Cerrar
+                </button>
+                <button class="btn-modal-rechazar" id="btn-rechazar-modal">
+                    <box-icon name='x' color='white'></box-icon>
+                    Rechazar
+                </button>
+                <button class="btn-modal-aceptar" id="btn-aceptar-modal">
+                    <box-icon name='check' color='white'></box-icon>
+                    Aceptar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let reservaActual = null;
+
+        function abrirModal(reserva, accion) {
+            reservaActual = reserva;
+            
+            // Llenar los datos en el modal
+            document.getElementById('modal-turista').textContent = reserva.nombre_turista;
+            document.getElementById('modal-email').textContent = reserva.email_turista;
+            document.getElementById('modal-servicio').textContent = reserva.titulo_servicio;
+            
+            // Formatear la fecha
+            const fecha = new Date(reserva.fecha_servicio + 'T00:00:00');
+            const opciones = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('modal-fecha').textContent = fecha.toLocaleDateString('es-ES', opciones);
+            
+            // Mostrar mensaje si existe
+            const mensajeContainer = document.getElementById('mensaje-container');
+            const mensajeElement = document.getElementById('modal-mensaje');
+            if (reserva.mensaje_turista && reserva.mensaje_turista.trim() !== '') {
+                mensajeElement.textContent = reserva.mensaje_turista;
+                mensajeContainer.style.display = 'block';
+            } else {
+                mensajeContainer.style.display = 'none';
+            }
+
+            // Configurar los botones de acción
+            document.getElementById('btn-aceptar-modal').onclick = function() {
+                window.location.href = `api/procesar_reserva.php?accion=Confirmada&id=${reserva.id_reserva}`;
+            };
+
+            document.getElementById('btn-rechazar-modal').onclick = function() {
+                if (confirm('¿Estás seguro de que deseas rechazar esta reserva?')) {
+                    window.location.href = `api/procesar_reserva.php?accion=Rechazada&id=${reserva.id_reserva}`;
+                }
+            };
+
+            // Mostrar el modal
+            document.getElementById('modalReserva').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalReserva').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            reservaActual = null;
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('modalReserva').addEventListener('click', function(e) {
+            if (e.target === this) {
+                cerrarModal();
+            }
+        });
+
+        // Cerrar modal con tecla ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                cerrarModal();
+            }
+        });
+    </script>
 
 </body>
 </html>
