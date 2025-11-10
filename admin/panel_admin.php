@@ -21,8 +21,7 @@ try {
     // Usamos la VISTA 'V_Resumen_Operador' que creamos
     $sql = "SELECT id_perfil, id_usuario, nombre_completo, email, municipio
             FROM V_Resumen_Operador
-            WHERE validado = 0 
-            ORDER BY created_at ASC";
+            WHERE validado = 0";
             
     $resultado = $conn->query($sql);
     
@@ -126,8 +125,8 @@ $conn->close();
                                     <td><?= htmlspecialchars($operador['email']) ?></td>
                                     <td><?= htmlspecialchars($operador['municipio']) ?></td>
                                     <td class="acciones">
-                                        <a href="api/procesar_validacion.php?accion=aprobar&id=<?= $operador['id_perfil'] ?>" class="btn-aprobar">Aprobar (RF_2)</a>
-                                        <a href="api/procesar_validacion.php?accion=rechazar&id=<?= $operador['id_perfil'] ?>" class="btn-rechazar">Rechazar</a>
+                                        <a href="../api/procesar_validacion.php?accion=aprobar&id=<?= $operador['id_perfil'] ?>" class="btn-aprobar">Aprobar (RF_2)</a>
+                                        <a href="../api/procesar_validacion.php?accion=rechazar&id=<?= $operador['id_perfil'] ?>" class="btn-rechazar">Rechazar</a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>

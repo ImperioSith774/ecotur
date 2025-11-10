@@ -55,11 +55,14 @@ try {
             redirigir_con_error("Cuenta bloqueada. Intente de nuevo más tarde.");
         }
     }
-
-    $hashed_password = hash_password($usuario['hash_password']);
-    $stmt = $conn->prepare("UPDATE usuarios set hash_password = ? WHERE email = ? AND rol = 'Operador'");
-    $stmt->bind_param("ss", $hashed_password,$email); 
-    $stmt->execute();
+    $hashed_password = $usuario['hash_password'];
+    if(is_plaintext_password($hashed_password)){
+        $hashed_password = hash_password($usuario['hash_password']);
+        $stmt = $conn->prepare("UPDATE usuarios set hash_password = ? WHERE email = ? AND rol = 'Operador'");
+        $stmt->bind_param("ss", $hashed_password,$email); 
+        $stmt->execute();
+    }
+    
     // 4. Verificar contraseña
     if (password_verify($contrasena_ingresada, $hashed_password)) {
         // --- ÉXITO ---
