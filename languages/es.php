@@ -12,6 +12,8 @@ $lang = [
     'nav_tours' => 'Tours',
     'nav_lodging' => 'Alojamiento',
     'nav_register_service' => 'Registra tu Servicio',
+    'nav_my_reservations' => 'Mis reservas',
+    'nav_out' => 'Salir',
 
     // Búsqueda
     'search_our_packages' => 'NUESTROS PAQUETES',

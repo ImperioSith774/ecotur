@@ -73,7 +73,7 @@ try {
                     <box-icon name='briefcase-alt-2' type='solid'></box-icon>
                     <span>Mis Servicios</span>
                 </a></li>
-                <li><a href="#">
+                <li><a href="panel_operador_mensajes.php">
                     <box-icon name='message-square-dots' type='solid'></box-icon>
                     <span>Mensajes</span>
                 </a></li>
@@ -177,7 +177,7 @@ try {
                     <box-icon name='info-circle' type='solid'></box-icon>
                     Detalles de la Reserva
                 </h2>
-                <button class="modal-close" onclick="cerrarModal()">×</button>
+                <button class="modal-close" onclick="cerrarModal()">x</button>
             </div>
             
             <div class="modal-body">
@@ -201,7 +201,7 @@ try {
                     <div class="value" id="modal-fecha"></div>
                 </div>
 
-                <div class="info-group" id="mensaje-container" style="display: none;">
+                <div class="info-group" id="mensaje-container">
                     <label>Mensaje del Turista:</label>
                     <div class="value" id="modal-mensaje"></div>
                 </div>

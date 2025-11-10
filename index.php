@@ -81,10 +81,10 @@ $conn->close();
                             <span class="user-name"><?= htmlspecialchars($_SESSION['nombre_usuario']) ?></span>
                         </div>
                         <a href="reserva.php" class="btn-secondary">
-                            <i class='bx bx-calendar-check'></i> Mis Reservas
+                            <i class='bx bx-calendar-check'></i> <?=__('nav_my_reservations')?>
                         </a>
                         <a href="logout.php" class="btn-secondary">
-                            <i class='bx bx-log-out'></i> Salir
+                            <i class='bx bx-log-out'></i> <?=__('nav_out')?>
                         </a>
                     </div>
                 <?php else: ?>

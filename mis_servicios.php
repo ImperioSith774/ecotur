@@ -73,7 +73,7 @@ unset($_SESSION['error_servicio'], $_SESSION['exito_servicio']);
                     <box-icon name='briefcase-alt-2' type='solid'></box-icon>
                     <span>Mis Servicios</span>
                 </a></li>
-                <li><a href="#">
+                <li><a href="panel_operador_mensajes.php">
                     <box-icon name='message-square-dots' type='solid'></box-icon>
                     <span>Mensajes</span>
                 </a></li>

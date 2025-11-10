@@ -27,7 +27,7 @@ $id_turista = $_SESSION['id_usuario'];
 $id_servicio = intval($_POST['id_servicio'] ?? 0);
 $fecha_servicio = $_POST['fecha_servicio'] ?? '';
 $num_personas = intval($_POST['num_personas'] ?? 1);
-$mensaje = trim($_POST['mensaje'] ?? '');
+$mensaje = trim($_POST['mensaje_turista'] ?? '');
 
 // Validaciones básicas
 if ($id_servicio <= 0 || empty($fecha_servicio) || $num_personas <= 0) {

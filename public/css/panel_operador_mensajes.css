@@ -1,0 +1,67 @@
+.messages-section {
+    margin-top: 20px;
+    background: var(--color-card-bg);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.messages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message-item {
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-left: 5px solid var(--color-primary);
+}
+
+.message-item.no-leido {
+    background: #f5f8ff;
+    border-left-color: var(--color-accent);
+    font-weight: 500;
+}
+
+.message-item:hover {
+    background: #eef3ff;
+}
+
+.msg-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.msg-fecha {
+    font-size: 12px;
+    color: #888;
+}
+
+.msg-body {
+    color: #444;
+    font-size: 14px;
+}
+
+.no-mensajes {
+    text-align: center;
+    color: #777;
+    padding: 40px;
+}
+
+.no-mensajes i {
+    font-size: 40px;
+    margin-bottom: 10px;
+    color: var(--color-accent);
+}
+
+.msg-texto {
+    background: #f7f7f7;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+    white-space: pre-line;
+}

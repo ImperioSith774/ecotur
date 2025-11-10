@@ -42,7 +42,8 @@ try {
             p.municipio,
             u.nombre_completo as nombre_operador,
             u.email as email_operador,
-            p.telefono_contacto
+            p.telefono_contacto,
+            s.id_operador
         FROM Reservas r
         JOIN Servicios s ON r.id_servicio = s.id_servicio
         JOIN Perfiles_Operador p ON s.id_operador = p.id_perfil
@@ -101,444 +102,7 @@ function obtenerIconoEstado($estado) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mis Reservas - Choco EcoTur</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --color-primario: #2c7873;
-            --color-secundario: #00a878;
-            --color-acento: #52b788;
-            --color-fondo: #f8f9fa;
-            --color-superficie: #ffffff;
-            --color-texto: #2d3436;
-            --color-texto-secundario: #636e72;
-            --color-borde: #ced4da;
-            --color-error: #e74c3c;
-            --sombra-suave: 0 4px 20px rgba(44, 120, 115, 0.08);
-            --radio-bordes: 15px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--color-fondo);
-            color: var(--color-texto);
-            min-height: 100vh;
-        }
-
-        .navbar {
-            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
-            padding: 15px 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .navbar-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .navbar-brand {
-            color: white;
-            font-size: 1.5rem;
-            font-weight: 700;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .navbar-brand i {
-            font-size: 1.8rem;
-        }
-
-        .navbar-links {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-        }
-
-        .navbar-links a {
-            color: white;
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .navbar-links a:hover {
-            background: rgba(255,255,255,0.2);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-
-        .header {
-            margin-bottom: 30px;
-            animation: fadeInDown 0.6s ease;
-        }
-
-        .header h1 {
-            font-size: 2.5rem;
-            color: var(--color-primario);
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .header p {
-            color: var(--color-texto-secundario);
-            font-size: 1.1rem;
-        }
-
-        .alert {
-            padding: 15px 20px;
-            border-radius: var(--radio-bordes);
-            margin-bottom: 25px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            animation: slideInDown 0.5s ease;
-        }
-
-        .alert-success {
-            background: #d4edda;
-            color: #155724;
-            border-left: 4px solid var(--color-secundario);
-        }
-
-        .alert-error {
-            background: #f8d7da;
-            color: #721c24;
-            border-left: 4px solid var(--color-error);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-            animation: fadeIn 0.8s ease;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 25px;
-            border-radius: var(--radio-bordes);
-            box-shadow: var(--sombra-suave);
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 25px rgba(44, 120, 115, 0.15);
-        }
-
-        .stat-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            color: white;
-        }
-
-        .stat-icon.primary {
-            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
-        }
-
-        .stat-icon.success {
-            background: linear-gradient(135deg, var(--color-secundario), var(--color-acento));
-        }
-
-        .stat-icon.warning {
-            background: linear-gradient(135deg, #f39c12, #e67e22);
-        }
-
-        .stat-info h3 {
-            font-size: 2rem;
-            color: var(--color-texto);
-            margin-bottom: 5px;
-        }
-
-        .stat-info p {
-            color: var(--color-texto-secundario);
-            font-size: 0.95rem;
-        }
-
-        .reservas-grid {
-            display: grid;
-            gap: 25px;
-        }
-
-        .reserva-card {
-            background: white;
-            border-radius: var(--radio-bordes);
-            box-shadow: var(--sombra-suave);
-            overflow: hidden;
-            display: grid;
-            grid-template-columns: 250px 1fr;
-            transition: all 0.3s ease;
-            animation: fadeInUp 0.6s ease backwards;
-        }
-
-        .reserva-card:nth-child(1) { animation-delay: 0.1s; }
-        .reserva-card:nth-child(2) { animation-delay: 0.2s; }
-        .reserva-card:nth-child(3) { animation-delay: 0.3s; }
-
-        .reserva-card:hover {
-            box-shadow: 0 8px 30px rgba(44, 120, 115, 0.15);
-            transform: translateY(-3px);
-        }
-
-        .reserva-imagen {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
-        }
-
-        .reserva-imagen img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-
-        .reserva-card:hover .reserva-imagen img {
-            transform: scale(1.05);
-        }
-
-        .reserva-badge {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: white;
-            backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .reserva-content {
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .reserva-header {
-            margin-bottom: 15px;
-        }
-
-        .reserva-titulo {
-            font-size: 1.5rem;
-            color: var(--color-texto);
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
-
-        .reserva-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            color: var(--color-texto-secundario);
-            font-size: 0.9rem;
-        }
-
-        .reserva-meta-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .reserva-meta-item i {
-            color: var(--color-primario);
-        }
-
-        .reserva-detalles {
-            background: var(--color-fondo);
-            padding: 15px;
-            border-radius: 10px;
-            margin: 15px 0;
-        }
-
-        .detalle-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid var(--color-borde);
-        }
-
-        .detalle-row:last-child {
-            border-bottom: none;
-        }
-
-        .detalle-label {
-            color: var(--color-texto-secundario);
-            font-weight: 600;
-        }
-
-        .detalle-value {
-            color: var(--color-texto);
-        }
-
-        .reserva-mensaje {
-            background: #f8f9fa;
-            padding: 12px;
-            border-left: 3px solid var(--color-acento);
-            border-radius: 6px;
-            margin: 15px 0;
-            font-style: italic;
-            color: var(--color-texto-secundario);
-        }
-
-        .reserva-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 15px;
-        }
-
-        .btn {
-            padding: 10px 20px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
-            color: white;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(44, 120, 115, 0.3);
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 80px 20px;
-            background: white;
-            border-radius: var(--radio-bordes);
-            box-shadow: var(--sombra-suave);
-            animation: fadeIn 0.8s ease;
-        }
-
-        .empty-state i {
-            font-size: 5rem;
-            color: var(--color-borde);
-            margin-bottom: 20px;
-        }
-
-        .empty-state h2 {
-            font-size: 1.8rem;
-            color: var(--color-texto);
-            margin-bottom: 10px;
-        }
-
-        .empty-state p {
-            color: var(--color-texto-secundario);
-            margin-bottom: 30px;
-            font-size: 1.1rem;
-        }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes slideInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (max-width: 968px) {
-            .reserva-card {
-                grid-template-columns: 1fr;
-            }
-
-            .reserva-imagen {
-                height: 200px;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .header h1 {
-                font-size: 2rem;
-            }
-
-            .navbar-content {
-                flex-direction: column;
-                gap: 15px;
-            }
-        }
-    </style>
+    <link href="public/css/reserva.css" rel="stylesheet">
 </head>
 <body>
     <nav class="navbar">
@@ -705,7 +269,7 @@ function obtenerIconoEstado($estado) {
                                     <span><?= htmlspecialchars($reserva['telefono_contacto'] ?? 'No disponible') ?></span>
                                 </div>
                                 <?php if ($reserva['estado'] === 'Confirmada'): ?>
-                                    <a href="mailto:<?= htmlspecialchars($reserva['email_operador']) ?>" class="btn btn-primary">
+                                    <a class="btn btn-primary" onclick="abrirModal('<?= htmlspecialchars($reserva['nombre_operador']) ?>', '<?= htmlspecialchars($_SESSION['id_usuario']) ?>', '<?= htmlspecialchars($reserva['id_operador']) ?>')" >
                                         <i class="fas fa-envelope"></i>
                                         Contactar Operador
                                     </a>
@@ -718,8 +282,25 @@ function obtenerIconoEstado($estado) {
         <?php endif; ?>
     </div>
 
+    <div id="modal-mensaje" class="modal-overlay" style="display: none;">
+        <div class="modal">
+            <span class="modal-close" onclick="cerrarModal()">&times;</span>
+            <h2>Enviar mensaje al operador</h2>
+            <p id="modal-operador"></p>
+
+            <form method="POST" action="api/enviar_mensaje.php">
+                <input type="hidden" name="id_reserva" id="modal-id-reserva">
+                <input type="hidden" name="id_operador" id="modal-id-operador">
+                <textarea name="mensaje" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModal()"> Cancelar </button>
+                    <button type="submit" class="btn btn-primary"> Enviar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
-        // Animación suave al cargar
         window.addEventListener('load', function() {
             document.body.style.opacity = '0';
             setTimeout(() => {
@@ -727,6 +308,17 @@ function obtenerIconoEstado($estado) {
                 document.body.style.opacity = '1';
             }, 100);
         });
+
+        function abrirModal(operador, idReserva, idoperador) {
+            document.getElementById('modal-operador').textContent = 'Operador: ' + operador;
+            document.getElementById('modal-id-reserva').value = idReserva;
+            document.getElementById('modal-id-operador').value = idoperador;
+            document.getElementById('modal-mensaje').style.display = 'flex';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal-mensaje').style.display = 'none';
+        }
 
         // Auto-ocultar mensajes de alerta después de 5 segundos
         const alert = document.querySelector('.alert');
