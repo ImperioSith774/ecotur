@@ -20,9 +20,10 @@ $lang = [
     'search_find_adventure' => 'Find your Adventure',
     'search_select_destination' => 'Select your Destination',
     'search_destination_placeholder' => 'Ex: Nuquí, Bahía Solano...',
-    'search_select_date' => 'Select your Date',
+    'search_select_operator' => 'Find by Operator',
     'search_max_price' => 'Maximum Price',
     'search_price_placeholder' => 'Ex: 500000',
+    'services_no_availables' => 'There are no services available.',
 
     // Newsletter
     'newsletter_stay_in_touch' => 'STAY IN TOUCH',
