@@ -26,7 +26,7 @@ unset($_SESSION['error_login'], $_SESSION['error_registro'], $_SESSION['exito_re
             <?php if ($error_login): ?><div class="message-box error animation" style="--D:1; --S:22"><?= htmlspecialchars($error_login) ?></div><?php endif; ?>
             <?php if ($exito_registro): ?><div class="message-box success animation" style="--D:1; --S:22"><?= htmlspecialchars($exito_registro) ?></div><?php endif; ?>
 
-            <form action="api/procesar_login_adminr.php" method="POST">
+            <form action="../api/procesar_login_admin.php" method="POST">
                 <div class="input-box animation" style="--D:1; --S:22">
                     <input type="email" name="email" required>
                     <label>Email</label>
