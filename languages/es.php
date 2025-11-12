@@ -19,17 +19,9 @@ $lang = [
     'search_our_packages' => 'NUESTROS PAQUETES',
     'search_find_adventure' => 'Busca tu Aventura',
     'search_select_destination' => 'Selecciona tu Destino',
-    'search_destination_placeholder' => 'Ej: Nuquí, Bahía Solano...',
     'search_select_operator' => 'Busca por operador',
     'search_max_price' => 'Precio Máximo',
-    'search_price_placeholder' => 'Ej: 500000',
     'services_no_availables' => 'Aún no hay servicios validados disponibles.',
-
-    // Newsletter
-    'newsletter_stay_in_touch' => 'MANTENTE EN CONTACTO',
-    'newsletter_travel_with_us' => 'Viaja con Nosotros',
-    'newsletter_email_placeholder' => 'Tu dirección de e-mail',
-    'newsletter_submit' => 'ENVIAR',
 
     // Footer
     'footer_description' => 'Descubre la biodiversidad y cultura del Chocó. Conectamos a viajeros con operadores locales validados para un turismo sostenible.',

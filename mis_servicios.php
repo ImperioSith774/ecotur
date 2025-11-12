@@ -78,8 +78,8 @@ unset($_SESSION['error_servicio'], $_SESSION['exito_servicio']);
                     <span>Mensajes</span>
                 </a></li>
                 <li><a href="#">
-                    <box-icon name='wallet' type='solid'></box-icon>
-                    <span>Pagos</span>
+                    <box-icon name='calendar' type='solid'></box-icon>
+                    <span>Programación</span>
                 </a></li>
                 <li><a href="#">
                     <box-icon name='cog' type='solid'></box-icon>

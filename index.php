@@ -14,9 +14,10 @@ try {
                 municipio, 
                 nombre_operador, 
                 foto_portada_url,
+                descripcion_detallada,
                 tipo_actividad,
                 precio_estimado,
-                (SELECT AVG(calificacion) FROM Resenas r JOIN Reservas res ON r.id_reserva = res.id_reserva WHERE res.id_servicio = V_Servicios_Publicos.id_servicio) AS calificacion_promedio
+                (SELECT AVG(calificacion) FROM resenas r JOIN reservas res ON r.id_reserva = res.id_reserva WHERE res.id_servicio = V_Servicios_Publicos.id_servicio) AS calificacion_promedio
             FROM V_Servicios_Publicos
             ORDER BY calificacion_promedio DESC, created_at DESC
             LIMIT 5";
@@ -43,6 +44,8 @@ $conn->close();
     <title>Chocó Ecotur - Inspírate y Viaja</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
     <link href='public/css/index.css' rel='stylesheet'>
 </head>
 <body>
@@ -63,16 +66,9 @@ $conn->close();
     <header class="header">
         <div class="container">
             <div class="App-title">
-                <a href="index.php" class="logo">Chocó Ecotur</a>
+                <a href="index.php" class="logo" style="display:flex;align-items: center;">Chocó Ecotur</a>
                 <?php include 'components/language_switcher.php'; ?>
             </div>
-            <nav class="nav-links">
-                <a href="index.php"><?= __('nav_home') ?></a>
-                <a href="#"><?= __('nav_about') ?></a>
-                <a href="#"><?= __('nav_tours') ?></a>
-                <a href="#"><?= __('nav_lodging') ?></a>
-                <a href="#"><?= __('nav_contact') ?></a>
-            </nav>
             <div class="header-actions">
                 <?php if (isset($_SESSION['id_usuario']) && $_SESSION['rol_usuario'] === 'Turista'): ?>
                     <div class="user-menu">
@@ -117,33 +113,21 @@ $conn->close();
                 <div class="search-container">
                     <p class="sub-title"><?= __('search_our_packages') ?></p>
                     <h1><?= __('search_find_adventure') ?></h1>
-                    
-                    <form action="#" class="search-form">
-                        <div class="input-group">
-                            <label><?= __('search_select_destination') ?></label>
-                            <input type="text" placeholder="<?= __('search_destination_placeholder') ?>" id="search-select-destination">
+                    <div class="search-form">
+                        <div class="input-group first-group-input">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" placeholder="<?= __('search_select_destination'); ?>" id="search-select-destination">
                         </div>
-                        <div class="input-group">
-                            <label><?= __('search_select_operator') ?></label>
-                            <input type="text" id="search-select-operator">
-                        </div>
-                        <div class="input-group">
-                            <label><?= __('search_max_price') ?> (COP)</label>
-                            <input type="text" placeholder="<?= __('search_price_placeholder') ?>" id="search-select-price-destination">
-                        </div>
-                        <div class="search-filters">
-                            <div class="filters-left">
-                                <a href="#">+ MÁS FILTROS</a>
+                        <div class="inputs-wrapper">
+                            <div class="input-group">
+                                <input type="text" placeholder= "<?= __('search_select_operator')?>" id="search-select-operator">
                             </div>
-                            <div class="filters-right">
-                                <span><input type="checkbox"> Solo promociones</span>
-                                <div class="view-toggle">
-                                    <button type="button"><i class='bx bx-grid-alt'></i></button>
-                                    <button type="button"><i class='bx bx-list-ul'></i></button>
-                                </div>
+                            <div class="input-group">
+                                <input type="text" placeholder="<?= __('search_max_price'); ?> (COP)" id="search-select-price-destination">
                             </div>
                         </div>
-                    </form>
+
+                    </div>
                 </div>
             </div>
         </div>
@@ -152,17 +136,6 @@ $conn->close();
             <div class="container">
             <div class="services-grid" id="servicesGrid"></div>
         </div>
-        
-        <section class="footer-newsletter">
-            <div class="container">
-                <p><?= __('newsletter_stay_in_touch') ?></p>
-                <h2><?= __('newsletter_travel_with_us') ?></h2>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="<?= __('newsletter_email_placeholder') ?>">
-                    <button type="submit"><?= __('newsletter_submit') ?></button>
-                </form>
-            </div>
-        </section>
     </main>
     
     <footer class="footer-main">
@@ -216,6 +189,7 @@ $conn->close();
             load_services();
         });
         function load_services(){
+            console.log(servicios_publicos);
             if (error_carga) {
                 grid.innerHTML = `
                     <p style="color: red; grid-column: 1 / -1; text-align: center;">
@@ -239,14 +213,19 @@ $conn->close();
                     return`
                     <div class="service-card">
                         <div class="img-wrapper" style="${hasimg? "" : bk}">
+                            <p style="background-color: rgb(255, 255, 255, 0.95);top:0;right:0;margin:10px;border-radius:10px;text-align:center;max-width:min-content; padding:0px 5px;">
+                                <span class="tipo-actividad">${servicio.tipo_actividad.toUpperCase()}</span>
+                            </p>
                             ${hasimg? img : ""}
                         </div>
                         <div class="service-card-content">
                             <div class="card-top-row">
-                                <span class="tipo-actividad">${servicio.tipo_actividad.toUpperCase()}</span>
                                 <span class="precio">${servicio.precio_estimado}</span>
                             </div>
-                            <h3>${servicio.titulo_servicio}</h3>
+                            <div style="display:flex;justify-content:space-between;">
+                                <h4>${servicio.titulo_servicio}</h4>
+                                <h4> <i class="fa-solid fa-star"></i> ${servicio.calificacion_promedio? parseFloat(servicio.calificacion_promedio) : 0.0}</h4>
+                            </div>
                             <p>operado por: ${servicio.nombre_operador}<p>
                             <div class="location">
                                 <i class='bx bx-map'></i>
@@ -258,6 +237,7 @@ $conn->close();
                 `}).join('');
             }
         }
+
         document.getElementById("search-select-destination").addEventListener("input", (e) => {
             const find = e.target.value.toLowerCase();
             select_destination_by_name(find);
@@ -301,7 +281,6 @@ $conn->close();
             }
         }
 
-        
 
         function filtrarServicios(input, price, operator) {
             const texto = input.trim().toLowerCase();

@@ -273,6 +273,13 @@ function obtenerIconoEstado($estado) {
                                         <i class="fas fa-envelope"></i>
                                         Contactar Operador
                                     </a>
+                                
+                                <?php elseif ($reserva['estado'] === 'Terminada'): ?>
+                                    <form method="POST" action="">
+                                        <div class="input-group">
+                                            <input type="text" placeholder="Escribe tu comentario" />
+                                        </div>
+                                    </form>
                                 <?php endif; ?>
                             </div>
                         </div>

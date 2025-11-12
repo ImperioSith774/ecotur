@@ -129,14 +129,13 @@ a:hover {
 
 /* --- 3. Hero + Search --- */
 .hero-search-wrapper { 
-    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://i.imgur.com/g8VbO5g.jpeg'); 
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
     background-size: cover; 
     background-position: center; 
     padding-top: 40px; 
 }
 
 .search-container { 
-    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
     color: var(--color-texto-blanco); 
     padding: 40px; 
     border-radius: var(--radio-bordes); 
@@ -156,15 +155,46 @@ a:hover {
 .search-form { 
     background-color: var(--color-fondo); 
     border-radius: var(--radio-bordes); 
-    padding: 20px; 
-    display: grid; 
-    grid-template-columns: 1fr 1fr 1fr; 
-    gap: 20px; 
+    padding: 10px; 
+    display: flex; 
+    flex-direction:row;
+    gap: 10px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
 }
 
+.search-icons{
+    color: var(--color-texto-secundario);
+}
+
 .input-group { 
-    position: relative; 
+    position: relative;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--color-borde);
+    padding: 5px;
+}
+
+.first-group-input {
+    flex: 1;
+    display:flex;
+    flex-direction:row;
+}
+
+.input-group i{
+    font-size: 16px;
+    color: var(--color-texto-secundario);
+    margin-right: 8px;
+    margin-left: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inputs-wrapper { 
+    display: flex;
+    flex-direction:row;
+    gap: 10px;
+    right: 0px;
 }
 
 .input-group label { 
@@ -174,13 +204,14 @@ a:hover {
 }
 
 .input-group input { 
-    width: 100%; 
+    width: 100%;
     border: none; 
-    border-bottom: 2px solid var(--color-borde); 
+    border-radius: 10px; 
+    background-color: var(--color-borde); 
     padding: 8px 0; 
     font-size: 1rem; 
     font-weight: 500; 
-    outline: none; 
+    outline: none;
     color: var(--color-texto-principal); 
     transition: all 0.3s ease;
 }
@@ -193,8 +224,8 @@ a:hover {
     grid-column: 1 / -1; 
     display: flex; 
     justify-content: space-between; 
-    align-items: center; 
-    margin-top: 10px; 
+    align-items: center;
+    margin: 10px; 
 }
 
 .filters-left a { 
@@ -276,6 +307,10 @@ a:hover {
     padding: 25px; 
 }
 
+.service-card-content div h4 i { 
+    color: rgb(255, 217, 0);
+}
+
 .card-top-row { 
     display: flex; 
     justify-content: space-between; 
@@ -283,8 +318,8 @@ a:hover {
     margin-bottom: 10px; 
 }
 
-.card-top-row .tipo-actividad { 
-    font-size: 0.8rem; 
+.tipo-actividad { 
+    font-size: 0.7rem; 
     font-weight: 600; 
     color: var(--color-texto-secundario); 
     letter-spacing: 0.5px; 
@@ -338,57 +373,6 @@ a:hover {
 .service-card .location i { 
     margin-right: 5px;
     color: var(--color-primario); 
-}
-
-/* --- 5. Footer (Newsletter) --- */
-.footer-newsletter { 
-    padding: 60px 0; 
-    background: linear-gradient(135deg, rgba(44, 120, 115, 0.95) 0%, rgba(0, 168, 120, 0.95) 100%), url('https://i.imgur.com/g8VbO5g.jpeg');
-    background-size: cover; 
-    background-position: center; 
-    text-align: center; 
-    color: var(--color-texto-blanco); 
-}
-
-.footer-newsletter p { 
-    font-size: 0.9rem; 
-    letter-spacing: 1px; 
-    font-weight: 500; 
-}
-
-.footer-newsletter h2 { 
-    font-size: 2rem; 
-    margin: 10px 0 20px 0; 
-}
-
-.newsletter-form { 
-    display: flex; 
-    justify-content: center; 
-    max-width: 500px; 
-    margin: 0 auto; 
-}
-
-.newsletter-form input { 
-    flex-grow: 1; 
-    padding: 15px; 
-    border: none; 
-    border-radius: 50px 0 0 50px; 
-    outline: none; 
-}
-
-.newsletter-form button { 
-    padding: 15px 30px; 
-    border: none; 
-    border-radius: 0 50px 50px 0; 
-    background-color: var(--color-fondo-oscuro); 
-    color: var(--color-texto-blanco); 
-    font-weight: 600; 
-    cursor: pointer; 
-    transition: all 0.3s ease;
-}
-
-.newsletter-form button:hover {
-    background-color: #000;
 }
 
 /* --- 6. Footer (Principal) --- */
