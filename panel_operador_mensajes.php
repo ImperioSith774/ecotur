@@ -54,7 +54,7 @@ $mensajes = $sql->query("
             <li><a href="panel_operador.php"><box-icon type='solid' name='dashboard'></box-icon><span>Dashboard</span></a></li>
             <li><a href="mis_servicios.php"><box-icon name='briefcase-alt-2' type='solid'></box-icon><span>Mis Servicios</span></a></li>
             <li><a href="mensajes.php" class="active"><box-icon name='message-square-dots' type='solid'></box-icon><span>Mensajes</span></a></li>
-            <li><a href="#"><box-icon name='calendar' type='solid'></box-icon><span>Programacion</span></a></li>
+            <li><a href="panel_operador_programacion.php"><box-icon name='calendar' type='solid'></box-icon><span>Programacion</span></a></li>
             <li><a href="#"><box-icon name='cog' type='solid'></box-icon><span>Configuración</span></a></li>
         </ul>
     </nav>

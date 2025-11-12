@@ -77,7 +77,7 @@ try {
                     <box-icon name='message-square-dots' type='solid'></box-icon>
                     <span>Mensajes</span>
                 </a></li>
-                <li><a href="#">
+                <li><a href="panel_operador_programacion.php">
                     <box-icon name='calendar' type='solid'></box-icon>
                     <span>Programación</span>
                 </a></li>
