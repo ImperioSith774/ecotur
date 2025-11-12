@@ -279,7 +279,7 @@ function obtenerIconoEstado($estado) {
                                         <input type="hidden" name="id_reserva" value="<?= $reserva['id_reserva'] ?>">
 
                                         <div class="rating-group">
-                                            <?php for ($i = 1; $i <= 5; $i++): ?>
+                                            <?php for ($i = 5; $i >= 1; $i--): ?>
                                                 <input type="radio" name="rating" id="star<?= $i ?>-<?= $reserva['id_reserva'] ?>" value="<?= $i ?>" required>
                                                 <label for="star<?= $i ?>-<?= $reserva['id_reserva'] ?>" title="<?= $i ?> estrellas">
                                                     <i class="fa-solid fa-star"></i>

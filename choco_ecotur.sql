@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 05-11-2025 a las 07:54:47
+-- Tiempo de generación: 12-11-2025 a las 22:21:01
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -54,6 +54,27 @@ CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_CrearReserva` (IN `_id_turista` 
     SELECT _resultado;
 END$$
 
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_CrearServicio` (IN `_id_perfil_operador` BIGINT UNSIGNED, IN `_titulo` VARCHAR(255), IN `_descripcion` TEXT, IN `_tipo_actividad` VARCHAR(50), IN `_precio_estimado` VARCHAR(100), OUT `_resultado` VARCHAR(255))   BEGIN
+    DECLARE _operador_validado BOOLEAN;
+
+    -- 1. Verificar si el operador está validado
+    SELECT validado INTO _operador_validado
+    FROM Perfiles_Operador
+    WHERE id_perfil = _id_perfil_operador;
+    
+    IF _operador_validado = FALSE THEN
+        SET _resultado = 'ERROR: Tu perfil debe ser validado por un admin antes de poder crear servicios.';
+    ELSE
+        -- 2. Crear el servicio
+        INSERT INTO Servicios (id_operador, titulo_servicio, descripcion_detallada, tipo_actividad, precio_estimado)
+        VALUES (_id_perfil_operador, _titulo, _descripcion, _tipo_actividad, _precio_estimado);
+        
+        SET _resultado = 'EXITO: Servicio creado correctamente.';
+    END IF;
+    
+    SELECT _resultado;
+END$$
+
 CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_Gestionar_Reserva` (IN `_id_reserva` INT, IN `_id_perfil_operador` BIGINT UNSIGNED, IN `_nuevo_estado` VARCHAR(50), OUT `_resultado` VARCHAR(255))   BEGIN
     DECLARE _id_operador_servicio BIGINT UNSIGNED;
     SET _id_operador_servicio = 0;
@@ -81,6 +102,8 @@ CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_Gestionar_Reserva` (IN `_id_rese
     
 END$$
 
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_InsertMessage` (IN `message` VARCHAR(300), IN `id_turista` BIGINT, IN `id_operador` BIGINT)   INSERT INTO mensajes (id_usuario, id_operador, mensaje) values (id_turista, id_operador, message)$$
+
 DELIMITER ;
 
 -- --------------------------------------------------------
@@ -103,7 +126,31 @@ CREATE TABLE `auditoria_operadores` (
 --
 
 INSERT INTO `auditoria_operadores` (`id_auditoria`, `id_perfil_afectado`, `id_admin_modificador`, `estado_anterior`, `estado_nuevo`, `fecha_modificacion`) VALUES
-(1, 2, NULL, 0, 1, '2025-11-05 06:41:16');
+(1, 2, NULL, 0, 1, '2025-11-05 06:41:16'),
+(4, 7, NULL, 1, 0, '2025-11-12 20:25:50'),
+(5, 7, NULL, 0, 1, '2025-11-12 20:26:12');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `mensajes`
+--
+
+CREATE TABLE `mensajes` (
+  `id_usuario` bigint(20) NOT NULL,
+  `id_operador` bigint(20) NOT NULL,
+  `mensaje` varchar(300) NOT NULL,
+  `leido` tinyint(1) NOT NULL DEFAULT 0,
+  `fecha` datetime NOT NULL DEFAULT current_timestamp(),
+  `id_mensaje` bigint(20) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `mensajes`
+--
+
+INSERT INTO `mensajes` (`id_usuario`, `id_operador`, `mensaje`, `leido`, `fecha`, `id_mensaje`) VALUES
+(5, 7, 'hola', 0, '2025-11-10 01:50:50', 7);
 
 -- --------------------------------------------------------
 
@@ -127,8 +174,8 @@ CREATE TABLE `perfiles_operador` (
 --
 
 INSERT INTO `perfiles_operador` (`id_perfil`, `id_usuario`, `municipio`, `descripcion_bio`, `telefono_contacto`, `foto_url`, `validado`, `created_at`) VALUES
-(1, 1, 'nuqui', NULL, '3113564532', NULL, 0, '2025-11-05 00:22:43'),
-(2, 3, 'Quibdo', NULL, '3113564537', NULL, 1, '2025-11-05 01:40:00');
+(2, 3, 'Quibdo', NULL, '3113564537', NULL, 1, '2025-11-05 01:40:00'),
+(7, 4, 'Cartagena', NULL, '3115544771', NULL, 1, '2025-11-10 03:14:30');
 
 --
 -- Disparadores `perfiles_operador`
@@ -160,6 +207,13 @@ CREATE TABLE `resenas` (
   `fecha_resena` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Volcado de datos para la tabla `resenas`
+--
+
+INSERT INTO `resenas` (`id_resena`, `id_reserva`, `calificacion`, `comentario`, `fecha_resena`) VALUES
+(1, 3, 5, 'muy buen servicio', '2025-11-05 22:29:24');
+
 -- --------------------------------------------------------
 
 --
@@ -173,8 +227,22 @@ CREATE TABLE `reservas` (
   `fecha_servicio` date NOT NULL,
   `estado` varchar(50) NOT NULL DEFAULT 'Pendiente' CHECK (`estado` in ('Pendiente','Confirmada','Rechazada','Completada')),
   `fecha_solicitud` timestamp NOT NULL DEFAULT current_timestamp(),
-  `mensaje_turista` text DEFAULT NULL
+  `mensaje_turista` text DEFAULT NULL,
+  `respuesta` varchar(300) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `reservas`
+--
+
+INSERT INTO `reservas` (`id_reserva`, `id_turista`, `id_servicio`, `fecha_servicio`, `estado`, `fecha_solicitud`, `mensaje_turista`, `respuesta`) VALUES
+(3, 5, 1, '2025-11-30', 'Confirmada', '2025-11-05 22:26:12', 'Quiero un lugar para descansar', ''),
+(4, 5, 1, '2025-11-25', 'Rechazada', '2025-11-06 07:10:02', '', ''),
+(5, 5, 1, '2025-11-27', 'Rechazada', '2025-11-06 07:33:57', '', ''),
+(6, 5, 9, '2025-11-18', 'Completada', '2025-11-10 03:16:54', '', ''),
+(7, 5, 9, '2025-11-30', 'Rechazada', '2025-11-10 05:17:47', '', ''),
+(8, 5, 9, '2025-11-25', 'Rechazada', '2025-11-10 05:24:47', '', ''),
+(9, 5, 9, '2025-11-26', 'Pendiente', '2025-11-10 05:28:01', 'hola', '');
 
 -- --------------------------------------------------------
 
@@ -187,11 +255,19 @@ CREATE TABLE `servicios` (
   `id_operador` bigint(20) UNSIGNED NOT NULL,
   `titulo_servicio` varchar(255) NOT NULL,
   `descripcion_detallada` text DEFAULT NULL,
-  `tipo_actividad` varchar(50) NOT NULL CHECK (`tipo_actividad` in ('Alojamiento','Tour','Transporte')),
+  `tipo_actividad` varchar(50) DEFAULT NULL,
   `foto_portada_url` varchar(255) DEFAULT NULL,
   `precio_estimado` varchar(100) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `servicios`
+--
+
+INSERT INTO `servicios` (`id_servicio`, `id_operador`, `titulo_servicio`, `descripcion_detallada`, `tipo_actividad`, `foto_portada_url`, `precio_estimado`, `created_at`) VALUES
+(1, 2, 'Apartamento en las terrazas', 'alojamiento para viajeros', 'Alojamiento', NULL, '150000', '2025-11-05 21:33:30'),
+(9, 7, 'Avistamiento de ballenas', '12345678', 'Tour', NULL, '40000', '2025-11-10 03:15:07');
 
 -- --------------------------------------------------------
 
@@ -215,8 +291,25 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id_usuario`, `nombre_completo`, `email`, `hash_password`, `rol`, `created_at`, `intentos_fallidos`, `cuenta_bloqueada_hasta`) VALUES
-(1, 'adri', 'd@gamil.com', '$2y$10$z7CIN/ghBaqJ3j7oXJk2MO1r1nzNIPRMkuK750bJz3Uemkzp69Fu.', 'Operador', '2025-11-05 00:22:43', 0, NULL),
-(3, 'Fer', 'san@gmail.com', '$2y$10$t6T9hnSLulM7WdS/D40MA.cgY7YPRLboB/B2vaLJhky4559V0WSx.', 'Operador', '2025-11-05 01:40:00', 0, NULL);
+(3, 'Fer', 'san@gmail.com', '$2y$10$t6T9hnSLulM7WdS/D40MA.cgY7YPRLboB/B2vaLJhky4559V0WSx.', 'Operador', '2025-11-05 01:40:00', 0, NULL),
+(4, 'Alex', 'alex@gmail.com', '$2y$10$2Hk/fbRd39eyOA6SUQobDOFeggZ7utYGHIzURVoVBZZ4YJvnjGStm', 'Operador', '2025-11-05 20:55:42', 0, NULL),
+(5, 'Camilo', 'camilo@gmail.com', '12345678', 'Turista', '2025-11-05 22:24:46', 0, NULL),
+(6, 'Anderson', 'anderson@gmail.com', '12345678', 'Admin', '2025-11-06 00:08:46', 0, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura Stand-in para la vista `v_admin_dashboard_stats`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `v_admin_dashboard_stats` (
+`total_turistas` bigint(21)
+,`total_operadores` bigint(21)
+,`operadores_pendientes` bigint(21)
+,`total_servicios` bigint(21)
+,`reservas_pendientes` bigint(21)
+,`total_resenas` bigint(21)
+);
 
 -- --------------------------------------------------------
 
@@ -226,11 +319,15 @@ INSERT INTO `usuarios` (`id_usuario`, `nombre_completo`, `email`, `hash_password
 --
 CREATE TABLE `v_resumen_operador` (
 `id_perfil` bigint(20) unsigned
+,`descripcion_bio` text
+,`telefono_contacto` varchar(20)
+,`foto_url` varchar(255)
 ,`id_usuario` bigint(20) unsigned
 ,`nombre_completo` varchar(255)
 ,`email` varchar(100)
 ,`municipio` varchar(100)
 ,`validado` tinyint(1)
+,`created_at` timestamp
 ,`total_servicios` bigint(21)
 ,`total_resenas` bigint(21)
 ,`calificacion_promedio` decimal(14,4)
@@ -259,11 +356,20 @@ CREATE TABLE `v_servicios_publicos` (
 -- --------------------------------------------------------
 
 --
+-- Estructura para la vista `v_admin_dashboard_stats`
+--
+DROP TABLE IF EXISTS `v_admin_dashboard_stats`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_admin_dashboard_stats`  AS SELECT (select count(0) from `usuarios` where `usuarios`.`rol` = 'Turista') AS `total_turistas`, (select count(0) from `usuarios` where `usuarios`.`rol` = 'Operador') AS `total_operadores`, (select count(0) from `perfiles_operador` where `perfiles_operador`.`validado` = 0) AS `operadores_pendientes`, (select count(0) from `servicios`) AS `total_servicios`, (select count(0) from `reservas` where `reservas`.`estado` = 'Pendiente') AS `reservas_pendientes`, (select count(0) from `resenas`) AS `total_resenas` ;
+
+-- --------------------------------------------------------
+
+--
 -- Estructura para la vista `v_resumen_operador`
 --
 DROP TABLE IF EXISTS `v_resumen_operador`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_resumen_operador`  AS SELECT `p`.`id_perfil` AS `id_perfil`, `p`.`id_usuario` AS `id_usuario`, `u`.`nombre_completo` AS `nombre_completo`, `u`.`email` AS `email`, `p`.`municipio` AS `municipio`, `p`.`validado` AS `validado`, (select count(0) from `servicios` `s` where `s`.`id_operador` = `p`.`id_perfil`) AS `total_servicios`, (select count(0) from ((`resenas` `re` join `reservas` `r` on(`re`.`id_reserva` = `r`.`id_reserva`)) join `servicios` `s` on(`r`.`id_servicio` = `s`.`id_servicio`)) where `s`.`id_operador` = `p`.`id_perfil`) AS `total_resenas`, (select avg(`re`.`calificacion`) from ((`resenas` `re` join `reservas` `r` on(`re`.`id_reserva` = `r`.`id_reserva`)) join `servicios` `s` on(`r`.`id_servicio` = `s`.`id_servicio`)) where `s`.`id_operador` = `p`.`id_perfil`) AS `calificacion_promedio` FROM (`perfiles_operador` `p` join `usuarios` `u` on(`p`.`id_usuario` = `u`.`id_usuario`)) ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_resumen_operador`  AS SELECT `p`.`id_perfil` AS `id_perfil`, `p`.`descripcion_bio` AS `descripcion_bio`, `p`.`telefono_contacto` AS `telefono_contacto`, `p`.`foto_url` AS `foto_url`, `p`.`id_usuario` AS `id_usuario`, `u`.`nombre_completo` AS `nombre_completo`, `u`.`email` AS `email`, `p`.`municipio` AS `municipio`, `p`.`validado` AS `validado`, `p`.`created_at` AS `created_at`, (select count(0) from `servicios` `s` where `s`.`id_operador` = `p`.`id_perfil`) AS `total_servicios`, (select count(0) from ((`resenas` `re` join `reservas` `r` on(`re`.`id_reserva` = `r`.`id_reserva`)) join `servicios` `s` on(`r`.`id_servicio` = `s`.`id_servicio`)) where `s`.`id_operador` = `p`.`id_perfil`) AS `total_resenas`, (select avg(`re`.`calificacion`) from ((`resenas` `re` join `reservas` `r` on(`re`.`id_reserva` = `r`.`id_reserva`)) join `servicios` `s` on(`r`.`id_servicio` = `s`.`id_servicio`)) where `s`.`id_operador` = `p`.`id_perfil`) AS `calificacion_promedio` FROM (`perfiles_operador` `p` join `usuarios` `u` on(`p`.`id_usuario` = `u`.`id_usuario`)) ;
 
 -- --------------------------------------------------------
 
@@ -285,6 +391,12 @@ ALTER TABLE `auditoria_operadores`
   ADD PRIMARY KEY (`id_auditoria`),
   ADD KEY `id_perfil_afectado` (`id_perfil_afectado`),
   ADD KEY `id_admin_modificador` (`id_admin_modificador`);
+
+--
+-- Indices de la tabla `mensajes`
+--
+ALTER TABLE `mensajes`
+  ADD PRIMARY KEY (`id_mensaje`);
 
 --
 -- Indices de la tabla `perfiles_operador`
@@ -330,37 +442,43 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de la tabla `auditoria_operadores`
 --
 ALTER TABLE `auditoria_operadores`
-  MODIFY `id_auditoria` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_auditoria` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT de la tabla `mensajes`
+--
+ALTER TABLE `mensajes`
+  MODIFY `id_mensaje` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT de la tabla `perfiles_operador`
 --
 ALTER TABLE `perfiles_operador`
-  MODIFY `id_perfil` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_perfil` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT de la tabla `resenas`
 --
 ALTER TABLE `resenas`
-  MODIFY `id_resena` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_resena` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `reservas`
 --
 ALTER TABLE `reservas`
-  MODIFY `id_reserva` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_reserva` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT de la tabla `servicios`
 --
 ALTER TABLE `servicios`
-  MODIFY `id_servicio` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_servicio` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id_usuario` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_usuario` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- Restricciones para tablas volcadas
