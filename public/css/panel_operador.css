@@ -623,3 +623,65 @@ body {
 .estado-confirmada {
     background: #3498db !important;
 }
+
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--color-texto-secundario);
+}
+.close:hover {
+    color: var(--color-error);
+}
+
+.mensaje-label {
+    font-weight: 500;
+    color: var(--color-texto-secundario);
+    margin-bottom: 5px;
+}
+
+.mensaje-box {
+    background: var(--color-fondo);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-bordes);
+    padding: 10px;
+    margin-bottom: 15px;
+    color: var(--color-texto-principal);
+    font-size: 0.95rem;
+}
+
+.botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-enviar {
+    background-color: var(--color-secundario);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: var(--radio-bordes);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.btn-enviar:hover {
+    background-color: var(--color-primario);
+}
+
+.btn-cancelar {
+    background-color: var(--color-borde);
+    color: var(--color-texto-principal);
+    border: none;
+    padding: 10px 18px;
+    border-radius: var(--radio-bordes);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.btn-cancelar:hover {
+    background-color: #dcdfe1;
+}

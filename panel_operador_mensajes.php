@@ -99,15 +99,15 @@ $mensajes = $sql->query("
                         </tr>
                     <?php else: ?>
                         <?php foreach ($mensajes as $m): ?>
-                            <tr class="<?= $m['leido'] ? '' : 'no-leido' ?>">
-                                <td>
-                                    <?= htmlspecialchars($m['nombre_turista']) ?><br>
-                                    <small><?= htmlspecialchars($m['email_turista']) ?></small>
-                                </td>
-                                <td><?= htmlspecialchars($m['mensaje']) ?></td>
-                                <td><?= htmlspecialchars(date('d/m/Y H:i', strtotime($m['fecha']))) ?></td>
-                                <td><?= $m['leido'] ? '✔️' : '🔵' ?></td>
-                            </tr>
+                        <tr class="<?= $m['leido'] ? '' : 'no-leido' ?>" data-id="<?= $m['id_mensaje'] ?>">
+                            <td>
+                                <?= htmlspecialchars($m['nombre_turista']) ?><br>
+                                <small><?= htmlspecialchars($m['email_turista']) ?></small>
+                            </td>
+                            <td><?= htmlspecialchars($m['mensaje']) ?></td>
+                            <td><?= htmlspecialchars(date('d/m/Y H:i', strtotime($m['fecha']))) ?></td>
+                            <td><?= $m['leido'] ? '✔️' : '🔵' ?></td>
+                        </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>
                 </tbody>
@@ -115,7 +115,59 @@ $mensajes = $sql->query("
         </div>
     </section>
 </main>
+   <div id="modal-responder" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="cerrarModal()">&times;</span>
+        <h3>Responder mensaje</h3>
+
+        <p><strong>De:</strong> <span id="nombre_turista"></span></p>
+        <p class="mensaje-label">Mensaje recibido:</p>
+        <div id="mensaje_original" class="mensaje-box"></div>
+
+        <form id="form-respuesta">
+            <input type="hidden" id="id_mensaje" name="id_mensaje">
+            <textarea name="respuesta" id="respuesta" rows="4" placeholder="Escribe tu respuesta aquí..." required></textarea>
+            <div class="botones">
+                <button type="button" class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+                <button type="submit" class="btn-enviar">Enviar</button>
+            </div>
+        </form>
+    </div>
+</div>
 
 
+<script>
+document.querySelectorAll('.bookings-table tbody tr').forEach(tr => {
+    tr.addEventListener('click', () => {
+        const nombre = tr.querySelector('td:nth-child(1)').innerText.split('\n')[0];
+        const mensaje = tr.querySelector('td:nth-child(2)').innerText;
+        const id = tr.getAttribute('data-id');
+
+        document.getElementById('nombre_turista').innerText = nombre;
+        document.getElementById('mensaje_original').innerText = mensaje;
+        document.getElementById('id_mensaje').value = id;
+
+        document.getElementById('modal-responder').style.display = 'flex';
+    });
+});
+
+function cerrarModal() {
+    document.getElementById('modal-responder').style.display = 'none';
+}
+
+document.getElementById('form-respuesta').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+
+    const res = await fetch('api/responder_mensaje.php', {
+        method: 'POST',
+        body: formData
+    });
+
+    const data = await res.text();
+    alert(data);
+    cerrarModal();
+});
+</script>
 </body>
 </html>

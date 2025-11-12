@@ -158,7 +158,6 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('m-email').textContent = e.extendedProps.email;
             document.getElementById('m-fecha').textContent = e.start.toLocaleDateString('es-ES');
             document.getElementById('m-estado').textContent = e.extendedProps.estado;
-
             const btn = document.getElementById('btnCompletar');
             btn.style.display = e.extendedProps.estado === 'Completada' ? 'none' : 'inline-block';
             btn.onclick = function() {
@@ -166,7 +165,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     window.location.href = `api/marcar_completada.php?id=${e.id}`;
                 }
             };
-
             document.getElementById('modalEvento').classList.add('active');
         }
     });

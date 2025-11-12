@@ -55,7 +55,7 @@ $conn->close();
                     <box-icon type='solid' name='dashboard'></box-icon>
                     <span>Dashboard</span>
                 </a></li>
-                <li><a href="#">
+                <li><a href="panel_admin_operadores.php">
                     <box-icon name='user-check' type='solid'></box-icon>
                     <span>Operadores</span>
                 </a></li>
