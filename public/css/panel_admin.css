@@ -311,3 +311,11 @@ body {
     color: var(--color-texto-secundario);
     padding: 20px;
 }
+
+.btn-eliminar {
+    background-color: #b02a37;
+    color: #fff;
+}
+.btn-eliminar:hover {
+    background-color: #922025;
+}
