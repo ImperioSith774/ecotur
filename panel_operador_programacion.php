@@ -48,23 +48,48 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Programación - Chocó Ecotur</title>
-    <link rel="stylesheet" href="public/css/panel_operador.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css">
+    <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+    <link rel="stylesheet" href="public/css/panel_operador.css">
 </head>
 <body>
 
 <aside class="sidebar">
-    <div class="sidebar-header">Chocó Ecotur</div>
-    <nav class="sidebar-nav">
-        <ul>
-            <li><a href="panel_operador.php"><box-icon type='solid' name='dashboard'></box-icon><span>Dashboard</span></a></li>
-            <li><a href="mis_servicios.php"><box-icon name='briefcase-alt-2' type='solid'></box-icon><span>Mis Servicios</span></a></li>
-            <li><a href="panel_operador_mensajes.php"><box-icon name='message-square-dots' type='solid'></box-icon><span>Mensajes</span></a></li>
-            <li><a href="programacion_operador.php" class="active"><box-icon name='calendar' type='solid'></box-icon><span>Programación</span></a></li>
-        </ul>
-    </nav>
-</aside>
+        <div class="sidebar-header">
+            Chocó Ecotur
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="panel_operador.php">
+                    <box-icon type='solid' name='dashboard'></box-icon>
+                    <span>Dashboard</span>
+                </a></li>
+                <li><a href="mis_servicios.php">
+                    <box-icon name='briefcase-alt-2' type='solid'></box-icon>
+                    <span>Mis Servicios</span>
+                </a></li>
+                <li><a href="panel_operador_mensajes.php">
+                    <box-icon name='message-square-dots' type='solid'></box-icon>
+                    <span>Mensajes</span>
+                </a></li>
+                <li><a href="panel_operador_programacion.php" class="active">
+                    <box-icon name='calendar' type='solid'></box-icon>
+                    <span>Programación</span>
+                </a></li>
+                <li><a href="#">
+                    <box-icon name='cog' type='solid'></box-icon>
+                    <span>Configuración</span>
+                </a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="logout.php">
+                <box-icon name='log-out' type='solid'></box-icon>
+                <span>Cerrar Sesión</span>
+            </a>
+        </div>
+    </aside>
 
 <main class="main-content">
     <header class="main-header">

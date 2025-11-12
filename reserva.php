@@ -274,10 +274,24 @@ function obtenerIconoEstado($estado) {
                                         Contactar Operador
                                     </a>
                                 
-                                <?php elseif ($reserva['estado'] === 'Terminada'): ?>
-                                    <form method="POST" action="">
+                                <?php elseif ($reserva['estado'] === 'Completada'): ?>
+                                    <form method="POST" action="api/enviar_resena.php" class="reseña-form">
+                                        <input type="hidden" name="id_reserva" value="<?= $reserva['id_reserva'] ?>">
+
+                                        <div class="rating-group">
+                                            <?php for ($i = 1; $i <= 5; $i++): ?>
+                                                <input type="radio" name="rating" id="star<?= $i ?>-<?= $reserva['id_reserva'] ?>" value="<?= $i ?>" required>
+                                                <label for="star<?= $i ?>-<?= $reserva['id_reserva'] ?>" title="<?= $i ?> estrellas">
+                                                    <i class="fa-solid fa-star"></i>
+                                                </label>
+                                            <?php endfor; ?>
+                                        </div>
+
                                         <div class="input-group">
-                                            <input type="text" placeholder="Escribe tu comentario" />
+                                            <input name="message" type="text" placeholder="Escribe tu reseña..." required />
+                                            <button type="submit" class="btn-enviar">
+                                                <i class="fa-solid fa-paper-plane"></i> Enviar
+                                            </button>
                                         </div>
                                     </form>
                                 <?php endif; ?>

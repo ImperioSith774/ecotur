@@ -486,3 +486,64 @@ body {
     justify-content: flex-end;
     gap: 10px;
 }
+
+
+.reseña-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.rating-group {
+    display: flex;
+    justify-content: flex-start;
+    gap: 4px;
+}
+
+.rating-group input {
+    display: none;
+}
+
+.rating-group label {
+    font-size: 22px;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.rating-group input:checked ~ label i,
+.rating-group label:hover i,
+.rating-group label:hover ~ label i {
+    color: #f1c40f;
+}
+
+.reseña-form .input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reseña-form input[type="text"] {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.reseña-form .btn-enviar {
+    background: var(--color-primario);
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.2s;
+}
+
+.reseña-form .btn-enviar:hover {
+    background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+}
