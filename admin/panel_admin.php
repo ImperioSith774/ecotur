@@ -63,7 +63,11 @@ $conn->close();
                     <box-icon name='briefcase-alt-2' type='solid'></box-icon>
                     <span>Servicios</span>
                 </a></li>
-                <li><a href="#">
+                <li><a href="panel_admin_config.php">
+                    <box-icon name='cog' type='solid'></box-icon>
+                    <span>Configuración</span>
+                </a></li>
+                <li><a href="panel_admin_config.php">
                     <box-icon name='cog' type='solid'></box-icon>
                     <span>Configuración</span>
                 </a></li>
