@@ -8,7 +8,7 @@ if (!isset($_SESSION['id_usuario'])) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $rating = $_SESSION['rating'];
+    $rating = $_POST['rating'];
     $id_reserva = intval($_POST['id_reserva']);
     $mensaje = trim($_POST['message']);
 
@@ -23,6 +23,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ":comentario" => $mensaje
     ]);
 
-    header("Location: ../mis_reservas.php?msg=reseña_enviada");
+    header("Location: ../reserva.php");
     exit;
 }

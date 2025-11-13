@@ -43,7 +43,7 @@ $conn->close();
             <ul>
                 <li><a href="panel_admin.php"><box-icon type='solid' name='dashboard'></box-icon><span>Dashboard</span></a></li>
                 <li><a href="admin_operadores.php" class="active"><box-icon name='user-check' type='solid'></box-icon><span>Operadores</span></a></li>
-                <li><a href="#"><box-icon name='briefcase-alt-2' type='solid'></box-icon><span>Servicios</span></a></li>
+                <li><a href="panel_admin_servicios.php"><box-icon name='briefcase-alt-2' type='solid'></box-icon><span>Servicios</span></a></li>
                 <li><a href="#"><box-icon name='cog' type='solid'></box-icon><span>Configuración</span></a></li>
             </ul>
         </nav>

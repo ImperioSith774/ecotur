@@ -59,7 +59,7 @@ $conn->close();
                     <box-icon name='user-check' type='solid'></box-icon>
                     <span>Operadores</span>
                 </a></li>
-                <li><a href="#">
+                <li><a href="panel_admin_servicios.php">
                     <box-icon name='briefcase-alt-2' type='solid'></box-icon>
                     <span>Servicios</span>
                 </a></li>
