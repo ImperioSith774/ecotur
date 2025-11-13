@@ -70,14 +70,14 @@ class AuditoriaHelper {
             $valores_nuevos_json = $valores_nuevos ? json_encode($valores_nuevos) : null;
 
             $this->pdo->query("CALL sp_RegistrarAuditoria(:a, :b, :c, :d, :f, :g, :h, :i)", [
-                ":" => $accion, 
-                ":" => $tabla_afectada, 
-                ":" => $id_registro,
-                ":" => $valores_anteriores_json, 
-                ":" => $valores_nuevos_json,
-                ":" => $descripcion, 
-                ":" => $estado, 
-                ":" => $detalles_error
+                ":a" => $accion, 
+                ":b" => $tabla_afectada, 
+                ":c" => $id_registro,
+                ":d" => $valores_anteriores_json, 
+                ":f" => $valores_nuevos_json,
+                ":g" => $descripcion, 
+                ":h" => $estado, 
+                ":i" => $detalles_error
             ]);
             
             return true;
