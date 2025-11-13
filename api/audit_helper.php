@@ -37,12 +37,15 @@ class AuditoriaHelper {
 
     public function config_audit($id_usuario = null, $usuario = null, $tipo_usuario = null) {
         try {
+            if(session_status() == PHP_SESSION_NONE){
+                session_start();
+            }
             $ip = self::getClientIp();
             $user_agent = self::getUserAgent();
             
             $id_usuario = $id_usuario ?? ($_SESSION['id_usuario'] ?? null);
-            $usuario = $usuario ?? ($_SESSION['nombre_admin'] ?? ($_SESSION['nombre_usuario'] ?? 'Sistema'));
-            $tipo_usuario = $tipo_usuario ?? ($_SESSION['rol_usuario'] ?? ($_SESSION['rol_admin'] ?? 'Sistema'));
+            $usuario = (($usuario ?? $_SESSION['nombre_admin']) ?? $_SESSION['nombre_usuario']) ?? 'Sistema';
+            $tipo_usuario = (($tipo_usuario ?? $_SESSION['rol_usuario']) ?? $_SESSION['rol_admin']) ?? 'Sistema';
             
             $this->pdo->query("SET 
                 @auditoria_id_usuario = :id_usuario,
