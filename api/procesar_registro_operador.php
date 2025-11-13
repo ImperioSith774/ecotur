@@ -1,7 +1,10 @@
 <?php
 session_start();
 require_once '../conexion.php';
+require_once '../components/query.php';
 
+require_once 'audit_helper.php';
+AuditoriaHelper::config_audit(new Query());
 // Función para redirigir con error
 function redirigir_con_error($mensaje) {
     $_SESSION['error_registro'] = $mensaje; // <-- Guarda en 'error_registro'

@@ -2,6 +2,12 @@
 session_start();
 require_once '../conexion.php';
 
+require_once __DIR__ . '/../components/query.php';
+
+require_once 'audit_helper.php';
+AuditoriaHelper::clear_vars();
+AuditoriaHelper::config_audit();
+
 function redirigir_con_error($mensaje, $back = '../index_turista.php') {
     $_SESSION['error_reserva'] = $mensaje;
     header("Location: $back");
@@ -45,7 +51,7 @@ try {
     $stmt->bind_param("iiss", $id_turista, $id_servicio, $fecha_servicio, $mensaje);
     $stmt->execute();
     $stmt->close();
-
+    
     // Obtener el resultado del procedimiento
     $resultado_query = $conn->query("SELECT @resultado AS resultado");
     $resultado = $resultado_query->fetch_assoc()['resultado'];
@@ -64,5 +70,6 @@ try {
     redirigir_con_error('Error de base de datos: ' . $e->getMessage(), '../servicio_detalle.php?id=' . $id_servicio);
 }
 
+AuditoriaHelper::clear_vars($sql);
 $conn->close();
 ?>

@@ -17,7 +17,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_SESSION['id_usuario']) || 
 $id_usuario = $_SESSION['id_usuario'];
 $id_perfil = $_SESSION['id_perfil_operador'];
 $accion = $_POST['accion'] ?? '';
-$sql_pdo = new Query(); // Instancia PDO para consultas
+$sql_pdo = new Query(); 
+require_once 'audit_helper.php';
+AuditoriaHelper::clear_vars();
+AuditoriaHelper::config_audit();
 
 try {
     switch ($accion) {

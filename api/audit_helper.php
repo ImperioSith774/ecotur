@@ -1,6 +1,12 @@
 <?php
+
+require_once __DIR__ . '/../components/query.php';
+
 class AuditoriaHelper {
-    
+    private $pdo;
+    private function __construct(){
+        $pdo = new Query();
+    }
     public static function getClientIp() {
         $ip_keys = [
             'HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP', 'HTTP_CLIENT_IP',
@@ -25,14 +31,18 @@ class AuditoriaHelper {
         return $_SERVER['HTTP_USER_AGENT'] ?? 'Desconocido';
     }
     
-    public static function config_audit($pdo, $id_usuario = null, $usuario = null, $tipo_usuario = null) {
+    public static function clear_vars(){
+        $pdo->query("call sp_LimpiarContextoAuditoria");
+    }
+
+    public static function config_audit($id_usuario = null, $usuario = null, $tipo_usuario = null) {
         try {
             $ip = self::getClientIp();
             $user_agent = self::getUserAgent();
             
             $id_usuario = $id_usuario ?? ($_SESSION['id_usuario'] ?? null);
-            $usuario = $usuario ?? ($_SESSION['nombre_completo'] ?? 'Sistema');
-            $tipo_usuario = $tipo_usuario ?? ($_SESSION['rol'] ?? 'Sistema');
+            $usuario = $usuario ?? ($_SESSION['nombre_admin'] ?? ($_SESSION['nombre_usuario'] ?? 'Sistema'));
+            $tipo_usuario = $tipo_usuario ?? ($_SESSION['rol_usuario'] ?? ($_SESSION['rol_admin'] ?? 'Sistema'));
             
             $sql->query("SET 
                 @auditoria_id_usuario = :id_usuario,

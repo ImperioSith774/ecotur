@@ -2,6 +2,12 @@
 session_start();
 require_once __DIR__ . '/../components/query.php';
 
+$sql = new Query();
+
+require_once 'audit_helper.php';
+AuditoriaHelper::clear_vars();
+AuditoriaHelper::config_audit();
+
 if (!isset($_SESSION['id_usuario'])) {
     header('Location: ../auth_turista.php');
     exit;
@@ -15,8 +21,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($mensaje === '') {
         die("El comentario no puede estar vacío.");
     }
-
-    $sql = new Query();
     $sql->query("
         INSERT INTO resenas (id_reserva, calificacion, comentario) VALUES (:id_res, :rating, :comentario)", [
         ":id_res" => $id_reserva, ":rating" => $rating,

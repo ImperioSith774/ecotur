@@ -9,7 +9,9 @@ if (!isset($_SESSION['id_usuario']) || $_SESSION['rol_usuario'] !== 'Operador') 
 
 // 3. Incluir la conexión (subir un nivel)
 require_once '../conexion.php';
-
+require_once 'audit_helper.php';
+AuditoriaHelper::clear_vars();
+AuditoriaHelper::config_audit();
 // Función para redirigir con mensajes
 function redirigir($tipo, $mensaje) {
     $_SESSION[$tipo . '_servicio'] = $mensaje; // $_SESSION['error_servicio'] o $_SESSION['exito_servicio']

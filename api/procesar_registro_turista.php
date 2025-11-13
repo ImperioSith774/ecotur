@@ -4,6 +4,9 @@ require_once __DIR__ . '/../components/query.php';
 session_start();
 $sql = new Query();
 
+require_once 'audit_helper.php';
+AuditoriaHelper::config_audit($sql);
+
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $usuario = $sql->query("select * from usuarios where email = :i",[":i" => $_POST['email']])->fetch() ?? null;
     if($usuario){

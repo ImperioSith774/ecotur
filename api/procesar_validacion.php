@@ -8,7 +8,9 @@ if (!isset($_SESSION['id_admin']) || $_SESSION['rol_admin'] !== 'Admin') {
 }
 
 require_once '../components/query.php';
-
+require_once 'audit_helper.php';
+AuditoriaHelper::clear_vars();
+AuditoriaHelper::config_audit();
 $accion = $_GET['accion'] ?? '';
 $id_perfil_a_validar = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
@@ -24,18 +26,8 @@ try {
     if ($accion === 'aprobar') {
         // --- LÓGICA PARA APROBAR (HU-A2) ---
         $nuevo_estado = 1; 
-        $sql->query("UPDATE Perfiles_Operador SET validado = :v WHERE id_perfil = :i", [":v" => $nuevo_estado, ":i" => $id_perfil_a_validar]);
+        $sql->query("UPDATE perfiles_operador SET validado = :v WHERE id_perfil = :i", [":v" => $nuevo_estado, ":i" => $id_perfil_a_validar]);
         // ¡Este UPDATE dispara el Trigger 'trg_Auditoria_Operador' en la BD!
-        
-        // Ahora, actualizamos la tabla de auditoría para añadir QUIÉN lo hizo
-        $stmt_audit = $conn->prepare("
-            UPDATE Auditoria_Operadores 
-            SET id_admin_modificador = :i 
-            WHERE id_perfil_afectado = :ia AND estado_nuevo = 1
-            ORDER BY id_auditoria DESC 
-            LIMIT 1
-        ", [":i" => $id_admin_modificador, ":ia" => $id_perfil_a_validar]);
-        
         echo "¡Operador Aprobado! El registro de auditoría se ha creado.";
 
     } elseif ($accion === 'rechazar') {

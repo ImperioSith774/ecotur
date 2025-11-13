@@ -4,6 +4,10 @@ require_once '../components/query.php';
 
 $sql = new Query();
 
+require_once 'audit_helper.php';
+AuditoriaHelper::clear_vars();
+AuditoriaHelper::config_audit();
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     $_SESSION['flash_error'] = 'Solicitud inválida.';
     header('Location: ../reserva.php');
