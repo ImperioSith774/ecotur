@@ -42,10 +42,17 @@ class AuditoriaHelper {
             }
             $ip = self::getClientIp();
             $user_agent = self::getUserAgent();
-            
+            $nombre_admin = null;
+            $rol_admin = null;
+            if(isset($_SESSION['nombre_admin'])){
+                $nombre_admin = $_SESSION['nombre_admin'];
+            }
+            if(isset($_SESSION['rol_admin'])){
+                $nombre_admin = $_SESSION['rol_admin'];
+            }
             $id_usuario = $id_usuario ?? ($_SESSION['id_usuario'] ?? null);
-            $usuario = (($usuario ?? $_SESSION['nombre_admin']) ?? $_SESSION['nombre_usuario']) ?? 'Sistema';
-            $tipo_usuario = (($tipo_usuario ?? $_SESSION['rol_usuario']) ?? $_SESSION['rol_admin']) ?? 'Sistema';
+            $usuario = (($usuario ?? $nombre_admin) ?? $_SESSION['nombre_usuario']) ?? 'Sistema';
+            $tipo_usuario = (($tipo_usuario ?? $_SESSION['rol_usuario']) ?? $rol_admin) ?? 'Sistema';
             
             $this->pdo->query("SET 
                 @auditoria_id_usuario = :id_usuario,

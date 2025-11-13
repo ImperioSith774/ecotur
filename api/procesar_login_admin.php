@@ -4,9 +4,8 @@ session_start();
 require_once '../conexion.php';
 require_once 'audit_helper.php';
 
+
 $auditoria = new AuditoriaHelper();
-$auditoria->clear_vars();
-$auditoria->config_audit();
 
 function redirigir_con_error($mensaje) {
     $_SESSION['error_admin_login'] = $mensaje;
@@ -82,10 +81,13 @@ try {
         $_SESSION['email'] = $usuario['email'];
         $_SESSION['rol_admin'] = $usuario['rol'];
         
+        $auditoria->config_audit();
         header("Location: ../admin/panel_admin.php"); 
         exit;
 
     } else {
+        $auditoria->clear_vars();
+        $auditoria->config_audit();
         // --- FALLO ---
         // (Lógica de bloqueo de 3 intentos / 2 minutos)
         $nuevos_intentos = $usuario['intentos_fallidos'] + 1;

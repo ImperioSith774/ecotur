@@ -60,6 +60,193 @@ $municipios = $conn->query("SELECT DISTINCT municipio FROM v_servicios_publicos 
     <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
     <link href="../public/css/panel_admin.css" rel="stylesheet">
     <link href="../public/css/panel_admin_servicios.css" rel="stylesheet">
+    <style>
+        /* Estilos para los modales */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            color: #e74c3c;
+        }
+
+        .servicio-detalle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .servicio-imagen {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .servicio-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .info-value {
+            color: #34495e;
+            text-align: right;
+        }
+
+        .descripcion-completa {
+            grid-column: 1 / -1;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        /* Modal de confirmación */
+        .confirm-modal .modal-content {
+            max-width: 400px;
+        }
+
+        .confirm-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .btn-confirm {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-cancel {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-confirm:hover {
+            background: #c0392b;
+        }
+
+        .btn-cancel:hover {
+            background: #7f8c8d;
+        }
+
+        /* Botones de acción en tabla */
+        .acciones {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .btn-ver, .btn-eliminar {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-ver {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-ver:hover {
+            background: #2980b9;
+        }
+
+        .btn-eliminar {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-eliminar:hover {
+            background: #c0392b;
+        }
+
+        @media (max-width: 768px) {
+            .servicio-detalle {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                width: 95%;
+            }
+        }
+    </style>
 </head>
 <body>
     <aside class="sidebar">
@@ -197,8 +384,12 @@ $municipios = $conn->query("SELECT DISTINCT municipio FROM v_servicios_publicos 
                                 </td>
                                 <td><?= date("d/m/Y", strtotime($s['created_at'])) ?></td>
                                 <td class="acciones">
-                                    <a href="../ver_servicio.php?id=<?= $s['id_servicio'] ?>" class="btn-ver">Ver</a>
-                                    <a href="../api/eliminar_servicio.php?id=<?= $s['id_servicio'] ?>" class="btn-eliminar" onclick="return confirm('¿Está seguro de que desea eliminar este servicio? Esta acción no se puede deshacer.')">Eliminar</a>
+                                    <button type="button" class="btn-ver" onclick="mostrarDetalleServicio(<?= htmlspecialchars(json_encode($s)) ?>)">
+                                        Ver
+                                    </button>
+                                    <button type="button" class="btn-eliminar" onclick="confirmarEliminar(<?= $s['id_servicio'] ?>, '<?= htmlspecialchars($s['titulo_servicio']) ?>')">
+                                        Eliminar
+                                    </button>
                                 </td>
                             </tr>
                             <?php endforeach; ?>
@@ -215,19 +406,156 @@ $municipios = $conn->query("SELECT DISTINCT municipio FROM v_servicios_publicos 
         </section>
     </main>
 
+    <!-- Modal para ver detalles del servicio -->
+    <div id="modalDetalle" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Detalles del Servicio</h2>
+                <button class="close-modal" onclick="cerrarModal('modalDetalle')">&times;</button>
+            </div>
+            <div id="detalle-servicio-content">
+                <!-- Contenido dinámico se insertará aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmación para eliminar -->
+    <div id="modalConfirmar" class="modal confirm-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Confirmar Eliminación</h2>
+                <button class="close-modal" onclick="cerrarModal('modalConfirmar')">&times;</button>
+            </div>
+            <div id="confirmacion-content">
+                <p>¿Está seguro de que desea eliminar el servicio "<span id="nombre-servicio-eliminar"></span>"?</p>
+                <p class="advertencia"><strong>Advertencia:</strong> Esta acción no se puede deshacer.</p>
+                <div class="confirm-actions">
+                    <button class="btn-cancel" onclick="cerrarModal('modalConfirmar')">Cancelar</button>
+                    <button class="btn-confirm" id="btn-confirmar-eliminar">Eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // Mejorar la experiencia de usuario con JavaScript
-        document.addEventListener('DOMContentLoaded', function() {
-            // Confirmación mejorada para eliminar
-            const deleteButtons = document.querySelectorAll('.btn-eliminar');
-            deleteButtons.forEach(button => {
-                button.addEventListener('click', function(e) {
-                    if (!confirm('¿Está seguro de que desea eliminar este servicio? Esta acción no se puede deshacer.')) {
-                        e.preventDefault();
-                    }
-                });
-            });
+        // Función para mostrar el modal de detalles del servicio
+        function mostrarDetalleServicio(servicio) {
+            const modal = document.getElementById('modalDetalle');
+            const content = document.getElementById('detalle-servicio-content');
             
+            // Formatear el precio
+            const precioFormateado = new Intl.NumberFormat('es-CO', {
+                style: 'currency',
+                currency: 'COP'
+            }).format(servicio.precio_estimado);
+            
+            // Construir el contenido del modal
+            content.innerHTML = `
+                <div class="servicio-detalle">
+                    <div>
+                        ${servicio.foto_portada_url ? 
+                            `<img src="${servicio.foto_portada_url}" alt="Foto del servicio" class="servicio-imagen">` : 
+                            '<div class="sin-imagen" style="height: 200px; display: flex; align-items: center; justify-content: center; background: #f0f0f0; border-radius: 8px;">Sin imagen</div>'
+                        }
+                    </div>
+                    <div class="servicio-info">
+                        <div class="info-item">
+                            <span class="info-label">ID:</span>
+                            <span class="info-value">${servicio.id_servicio}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Título:</span>
+                            <span class="info-value">${servicio.titulo_servicio}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Tipo:</span>
+                            <span class="info-value">${servicio.tipo_actividad}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Municipio:</span>
+                            <span class="info-value">${servicio.municipio}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Precio:</span>
+                            <span class="info-value">${precioFormateado}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Operador:</span>
+                            <span class="info-value">${servicio.nombre_operador}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha registro:</span>
+                            <span class="info-value">${new Date(servicio.created_at).toLocaleDateString('es-ES')}</span>
+                        </div>
+                    </div>
+                    <div class="descripcion-completa">
+                        <strong>Descripción completa:</strong>
+                        <p>${servicio.descripcion_detallada || 'Sin descripción disponible'}</p>
+                    </div>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        // Función para confirmar eliminación
+        function confirmarEliminar(idServicio, nombreServicio) {
+            const modal = document.getElementById('modalConfirmar');
+            const nombreSpan = document.getElementById('nombre-servicio-eliminar');
+            const btnConfirmar = document.getElementById('btn-confirmar-eliminar');
+            
+            nombreSpan.textContent = nombreServicio;
+            
+            // Configurar el evento de confirmación
+            btnConfirmar.onclick = function() {
+                eliminarServicio(idServicio);
+            };
+            
+            modal.style.display = 'block';
+        }
+
+        // Función para eliminar el servicio
+        function eliminarServicio(idServicio) {
+            // Crear formulario dinámico para enviar la solicitud
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '../api/eliminar_servicio.php';
+            
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'id';
+            input.value = idServicio;
+            
+            form.appendChild(input);
+            document.body.appendChild(form);
+            form.submit();
+        }
+
+        // Función para cerrar modales
+        function cerrarModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Cerrar modal al hacer clic fuera del contenido
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    modal.style.display = 'none';
+                });
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
             // Manejo de imágenes rotas
             const images = document.querySelectorAll('img');
             images.forEach(img => {

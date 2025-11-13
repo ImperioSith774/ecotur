@@ -498,6 +498,7 @@ body {
 .rating-group {
     display: flex;
     justify-content: flex-start;
+    flex-direction: row-reverse;
     gap: 4px;
 }
 
@@ -512,9 +513,9 @@ body {
     transition: color 0.2s;
 }
 
-.rating-group input:checked ~ label i,
 .rating-group label:hover i,
-.rating-group label:hover ~ label i {
+.rating-group input:hover~ label i,
+.rating-group input:checked ~ label i {
     color: #f1c40f;
 }
 

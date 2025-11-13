@@ -95,6 +95,7 @@ $conn->close();
                             <tr><td colspan="6" class="no-op">No hay operadores registrados.</td></tr>
                         <?php else: ?>
                             <?php foreach ($operadores as $op): ?>
+                                <?php if($op['eliminado']) continue; ?>
                                 <tr>
                                     <td>
                                         <img src="<?= htmlspecialchars($op['foto_url'] ?: '../public/img/user_default.png') ?>" class="foto-op">
