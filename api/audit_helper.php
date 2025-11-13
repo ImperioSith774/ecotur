@@ -1,0 +1,56 @@
+<?php
+class AuditoriaHelper {
+    
+    public static function getClientIp() {
+        $ip_keys = [
+            'HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP', 'HTTP_CLIENT_IP',
+            'HTTP_X_FORWARDED', 'HTTP_X_CLUSTER_CLIENT_IP', 'HTTP_FORWARDED_FOR',
+            'HTTP_FORWARDED', 'REMOTE_ADDR'
+        ];
+        
+        foreach ($ip_keys as $key) {
+            if (array_key_exists($key, $_SERVER) === true) {
+                foreach (explode(',', $_SERVER[$key]) as $ip) {
+                    $ip = trim($ip);
+                    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false) {
+                        return $ip;
+                    }
+                }
+            }
+        }
+        return $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
+    }
+    
+    public static function getUserAgent() {
+        return $_SERVER['HTTP_USER_AGENT'] ?? 'Desconocido';
+    }
+    
+    public static function config_audit($pdo, $id_usuario = null, $usuario = null, $tipo_usuario = null) {
+        try {
+            $ip = self::getClientIp();
+            $user_agent = self::getUserAgent();
+            
+            $id_usuario = $id_usuario ?? ($_SESSION['id_usuario'] ?? null);
+            $usuario = $usuario ?? ($_SESSION['nombre_completo'] ?? 'Sistema');
+            $tipo_usuario = $tipo_usuario ?? ($_SESSION['rol'] ?? 'Sistema');
+            
+            $sql->query("SET 
+                @auditoria_id_usuario = :id_usuario,
+                @auditoria_usuario = :usuario,
+                @auditoria_tipo_usuario = :tipo_usuario,
+                @auditoria_ip_address = :ip_address,
+                @auditoria_user_agent = :user_agent", [
+                ':id_usuario' => $id_usuario,
+                ':usuario' => $usuario,
+                ':tipo_usuario' => $tipo_usuario,
+                ':ip_address' => $ip,
+                ':user_agent' => $user_agent
+            ]);
+            return true;
+        } catch (Exception $e) {
+            error_log("Error configurando auditoría: " . $e->getMessage());
+            return false;
+        }
+    }
+}
+?>

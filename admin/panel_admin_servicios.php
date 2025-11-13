@@ -80,6 +80,10 @@ $municipios = $conn->query("SELECT DISTINCT municipio FROM v_servicios_publicos 
                     <box-icon name='briefcase-alt-2' type='solid'></box-icon>
                     <span>Servicios</span>
                 </a></li>
+                <li><a href="panel_admin_auditoria.php">
+                    <box-icon name='archive' type='solid'></box-icon>
+                    <span>Auditoría</span>
+                </a></li>
                 <li><a href="panel_admin_config.php">
                     <box-icon name='cog' type='solid'></box-icon>
                     <span>Configuración</span>

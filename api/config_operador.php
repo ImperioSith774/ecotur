@@ -1,7 +1,8 @@
 <?php
 session_start();
-require_once '../conexion.php'; // Usamos mysqli para esta API de login/registro
-require_once '../components/query.php'; // Usamos PDO para consultas limpias
+
+require_once '../conexion.php';
+require_once '../components/query.php';
 
 function redirigir($tipo, $mensaje) {
     $_SESSION[$tipo . '_config'] = $mensaje;

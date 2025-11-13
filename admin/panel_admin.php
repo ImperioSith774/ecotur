@@ -64,7 +64,7 @@ $conn->close();
                     <span>Servicios</span>
                 </a></li>
                 <li><a href="panel_admin_auditoria.php">
-<box-icon name='archive' type='solid'></box-icon>
+                    <box-icon name='archive' type='solid'></box-icon>
                     <span>Auditoría</span>
                 </a></li>
                 <li><a href="panel_admin_config.php">
