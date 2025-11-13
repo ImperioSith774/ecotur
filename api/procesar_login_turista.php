@@ -53,6 +53,10 @@ try {
     $usuario = $resultado->fetch_assoc();
     $stmt->close();
 
+    if($usuario['eliminado']){
+        redirigir_con_error("Usuario no encontrado o no es un Operador.");
+    }
+
     $ahora = new DateTime();
     $fecha_bloqueo = new DateTime($usuario['cuenta_bloqueada_hasta']);
 
@@ -66,13 +70,14 @@ try {
     if($usuario['intentos_fallidos'] >= 3 && $fecha_bloqueo > $ahora){
         redirigir_con_error("Cuenta bloqueada. Intente de nuevo más tarde.");
     }
-    
     $hashed_password = hash_password($usuario['hash_password']);
-    if(is_plaintext_password($hashed_password)){
+    if(is_plaintext_password($usuario['hash_password'])){
         $stmt = $conn->prepare("UPDATE usuarios set hash_password = ? WHERE email = ? AND rol = 'Operador'");
         $stmt->bind_param("ss", $hashed_password,$email); 
         $stmt->execute();
     }
+    
+    
     
 
     if (password_verify($contrasena_ingresada, $hashed_password)) {

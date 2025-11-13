@@ -49,8 +49,11 @@ try {
     }
     $usuario = $resultado->fetch_assoc();
     $stmt->close();
+    if($usuario['eliminado']){
+        redirigir_con_error("Usuario no encontrado o no es un Operador.");
+    }
     $fecha_bloqueo = new DateTime($usuario['cuenta_bloqueada_hasta']);
-
+    
     $ahora = new DateTime();
     // 2. VERIFICAR BLOQUEO PRIMERO (LÓGICA CORREGIDA)
     if ($usuario['cuenta_bloqueada_hasta'] != NULL) {
@@ -68,9 +71,14 @@ try {
     }
 
     // 3. Si no está bloqueado, VERIFICAR CONTRASEÑA
-    
+    $hashed_password = hash_password($usuario['hash_password']);
+    if(is_plaintext_password($usuario['hash_password'])){
+        $stmt = $conn->prepare("UPDATE usuarios set hash_password = ? WHERE email = ? AND rol = 'Operador'");
+        $stmt->bind_param("ss", $hashed_password,$email); 
+        $stmt->execute();
+    }
 
-    if (password_verify($contrasena_ingresada, $usuario['hash_password'])) {
+    if (password_verify($contrasena_ingresada, $hashed_password)) {
         // --- EXITO ---
         $stmt_reset = $conn->prepare("UPDATE Usuarios SET intentos_fallidos = 0, cuenta_bloqueada_hasta = NULL WHERE id_usuario = ?");
         $stmt_reset->bind_param("i", $usuario['id_usuario']);

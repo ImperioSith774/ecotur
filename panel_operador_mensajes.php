@@ -5,13 +5,12 @@ require_once __DIR__ . "/components/query.php";
 
 $sql = new Query();
 
-$mensajes = $sql->query("select * from mensajes m where m.id_operador = :id", [":id"=> $_SESSION['id_perfil_operador']]);
+// Obtener datos del usuario logueado
 $id_usuario_logueado = $_SESSION['id_usuario'];
 $nombre_operador = $_SESSION['nombre_usuario'];
 $inicial_operador = strtoupper(substr($nombre_operador, 0, 1));
 
-$sql = new Query();
-
+// Obtener el id_perfil del operador
 $id_perfil_operador = 0;
 try {
     $fila = $sql->query("SELECT id_perfil FROM V_Resumen_Operador WHERE id_usuario = :id", [":id" => $id_usuario_logueado])->fetch();
@@ -21,10 +20,16 @@ try {
     die("Error crítico al obtener el perfil del operador: " . $e->getMessage());
 }
 
-
-// Obtener los mensajes dirigidos a este operador
+// Obtener mensajes con información del turista
 $mensajes = $sql->query("
-    SELECT m.*, u.nombre_completo AS nombre_turista, u.email AS email_turista
+    SELECT 
+        m.id_mensaje,
+        m.mensaje,
+        m.fecha,
+        m.leido,
+        u.nombre_completo AS nombre_turista, 
+        u.email AS email_turista,
+        (SELECT COUNT(*) FROM respuestas r WHERE r.id_mensaje = m.id_mensaje) as tiene_respuesta
     FROM mensajes m
     JOIN usuarios u ON m.id_usuario = u.id_usuario
     WHERE m.id_operador = :id_operador
@@ -90,24 +95,41 @@ $mensajes = $sql->query("
                         <th>Turista</th>
                         <th>Mensaje</th>
                         <th>Fecha</th>
-                        <th>Leído</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (empty($mensajes)): ?>
                         <tr>
-                            <td colspan="4" class="no-reservas">No tienes mensajes aún.</td>
+                            <td colspan="5" class="no-reservas">No tienes mensajes aún.</td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($mensajes as $m): ?>
-                        <tr class="<?= $m['leido'] ? '' : 'no-leido' ?>" data-id="<?= $m['id_mensaje'] ?>">
+                        <tr class="<?= $m['leido'] ? '' : 'no-leido' ?> <?= $m['tiene_respuesta'] ? 'tiene-respuesta' : '' ?>" 
+                            data-id="<?= $m['id_mensaje'] ?>"
+                            data-nombre="<?= htmlspecialchars($m['nombre_turista']) ?>"
+                            data-mensaje="<?= htmlspecialchars($m['mensaje']) ?>"
+                            data-email="<?= htmlspecialchars($m['email_turista']) ?>"
+                            data-tiene-respuesta="<?= $m['tiene_respuesta'] ?>">
                             <td>
-                                <?= htmlspecialchars($m['nombre_turista']) ?><br>
+                                <strong><?= htmlspecialchars($m['nombre_turista']) ?></strong><br>
                                 <small><?= htmlspecialchars($m['email_turista']) ?></small>
                             </td>
                             <td><?= htmlspecialchars($m['mensaje']) ?></td>
                             <td><?= htmlspecialchars(date('d/m/Y H:i', strtotime($m['fecha']))) ?></td>
-                            <td><?= $m['leido'] ? '✔️' : '🔵' ?></td>
+                            <td>
+                                <?php if ($m['tiene_respuesta']): ?>
+                                    <span class="estado-respuesta">Respondido</span>
+                                <?php else: ?>
+                                    <?= $m['leido'] ? 'Leído' : 'Nuevo' ?>
+                                <?php endif; ?>
+                            </td>
+                            <td>
+                                <button class="btn-responder" onclick="abrirModalResponder(this)">
+                                    <?= $m['tiene_respuesta'] ? 'Ver Respuesta' : 'Responder' ?>
+                                </button>
+                            </td>
                         </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>
@@ -116,58 +138,165 @@ $mensajes = $sql->query("
         </div>
     </section>
 </main>
-   <div id="modal-responder" class="modal">
+
+<div id="modal-responder" class="modal">
     <div class="modal-content">
-        <span class="close" onclick="cerrarModal()">&times;</span>
-        <h3>Responder mensaje</h3>
-
-        <p><strong>De:</strong> <span id="nombre_turista"></span></p>
-        <p class="mensaje-label">Mensaje recibido:</p>
-        <div id="mensaje_original" class="mensaje-box"></div>
-
-        <form id="form-respuesta">
-            <input type="hidden" id="id_mensaje" name="id_mensaje">
-            <textarea name="respuesta" id="respuesta" rows="4" placeholder="Escribe tu respuesta aquí..." required></textarea>
-            <div class="botones">
-                <button type="button" class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
-                <button type="submit" class="btn-enviar">Enviar</button>
+        <div class="modal-header">
+            <h3 id="modal-titulo">Responder mensaje</h3>
+            <span class="close" onclick="cerrarModal()">&times;</span>
+        </div>
+        
+        <div class="modal-body">
+            <div class="info-group">
+                <div class="info-item">
+                    <strong>De:</strong>
+                    <span id="nombre_turista"></span>
+                </div>
+                <div class="info-item">
+                    <strong>Email:</strong>
+                    <span id="email_turista"></span>
+                </div>
             </div>
-        </form>
+            
+            <div class="info-group">
+                <span class="mensaje-label">Mensaje recibido:</span>
+                <div id="mensaje_original" class="mensaje-box"></div>
+            </div>
+
+            <form id="form-respuesta">
+                <input type="hidden" id="id_mensaje" name="id_mensaje">
+                <input type="hidden" id="id_operador" name="id_operador" value="<?= $id_perfil_operador ?>">
+                <input type="hidden" id="id_usuario" name="id_usuario">
+                
+                <div class="info-group" id="grupo-respuesta">
+                    <span class="mensaje-label" id="label-respuesta">Tu respuesta:</span>
+                    <textarea name="mensaje" id="respuesta" rows="4" 
+                              placeholder="Escribe tu respuesta aquí..." required></textarea>
+                </div>
+                
+                <div class="botones">
+                    <button type="button" class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+                    <button type="submit" class="btn-enviar" id="btn-enviar">Enviar respuesta</button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 
-
 <script>
-document.querySelectorAll('.bookings-table tbody tr').forEach(tr => {
-    tr.addEventListener('click', () => {
-        const nombre = tr.querySelector('td:nth-child(1)').innerText.split('\n')[0];
-        const mensaje = tr.querySelector('td:nth-child(2)').innerText;
-        const id = tr.getAttribute('data-id');
+let mensajeActual = null;
 
-        document.getElementById('nombre_turista').innerText = nombre;
-        document.getElementById('mensaje_original').innerText = mensaje;
-        document.getElementById('id_mensaje').value = id;
+function abrirModalResponder(boton) {
+    const fila = boton.closest('tr');
+    mensajeActual = {
+        id: fila.getAttribute('data-id'),
+        nombre: fila.getAttribute('data-nombre'),
+        mensaje: fila.getAttribute('data-mensaje'),
+        email: fila.getAttribute('data-email'),
+        tieneRespuesta: fila.getAttribute('data-tiene-respuesta') === '1'
+    };
 
-        document.getElementById('modal-responder').style.display = 'flex';
-    });
-});
+    // Actualizar contenido del modal
+    document.getElementById('nombre_turista').textContent = mensajeActual.nombre;
+    document.getElementById('email_turista').textContent = mensajeActual.email;
+    document.getElementById('mensaje_original').textContent = mensajeActual.mensaje;
+    document.getElementById('id_mensaje').value = mensajeActual.id;
+
+    // Configurar según si ya tiene respuesta
+    if (mensajeActual.tieneRespuesta) {
+        document.getElementById('modal-titulo').textContent = 'Ver conversación';
+        document.getElementById('label-respuesta').textContent = 'Respuesta anterior:';
+        document.getElementById('respuesta').setAttribute('readonly', true);
+        document.getElementById('respuesta').placeholder = 'Cargando respuesta anterior...';
+        document.getElementById('btn-enviar').style.display = 'none';
+        
+        // Cargar la respuesta anterior
+        cargarRespuestaAnterior(mensajeActual.id);
+    } else {
+        document.getElementById('modal-titulo').textContent = 'Responder mensaje';
+        document.getElementById('label-respuesta').textContent = 'Tu respuesta:';
+        document.getElementById('respuesta').removeAttribute('readonly');
+        document.getElementById('respuesta').placeholder = 'Escribe tu respuesta aquí...';
+        document.getElementById('respuesta').value = '';
+        document.getElementById('btn-enviar').style.display = 'block';
+    }
+
+    document.getElementById('modal-responder').style.display = 'block';
+}
+
+async function cargarRespuestaAnterior(idMensaje) {
+    try {
+        const response = await fetch(`api/obtener_respuesta.php?id_mensaje=${idMensaje}`);
+        const data = await response.json();
+        
+        if (data.success && data.respuesta) {
+            document.getElementById('respuesta').value = data.respuesta.mensaje;
+        } else {
+            document.getElementById('respuesta').value = 'No se pudo cargar la respuesta.';
+        }
+    } catch (error) {
+        console.error('Error al cargar la respuesta:', error);
+        document.getElementById('respuesta').value = 'Error al cargar la respuesta.';
+    }
+}
 
 function cerrarModal() {
     document.getElementById('modal-responder').style.display = 'none';
+    mensajeActual = null;
 }
 
 document.getElementById('form-respuesta').addEventListener('submit', async (e) => {
     e.preventDefault();
+    
+    if (mensajeActual && mensajeActual.tieneRespuesta) {
+        cerrarModal();
+        return;
+    }
+
     const formData = new FormData(e.target);
+    const btnEnviar = document.getElementById('btn-enviar');
+    
+    // Mostrar estado de carga
+    btnEnviar.innerHTML = 'Enviando...';
+    btnEnviar.disabled = true;
 
-    const res = await fetch('api/responder_mensaje.php', {
-        method: 'POST',
-        body: formData
-    });
+    try {
+        const response = await fetch('api/responder_mensaje.php', {
+            method: 'POST',
+            body: formData
+        });
 
-    const data = await res.text();
-    alert(data);
-    cerrarModal();
+        const result = await response.json();
+        
+        if (result.success) {
+            alert('Respuesta enviada correctamente.');
+            // Recargar la página para actualizar el estado
+            window.location.reload();
+        } else {
+            alert('Error: ' + result.message);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Error al enviar la respuesta.');
+    } finally {
+        btnEnviar.innerHTML = 'Enviar respuesta';
+        btnEnviar.disabled = false;
+    }
+});
+
+// Cerrar modal al hacer clic fuera
+window.addEventListener('click', (e) => {
+    const modal = document.getElementById('modal-responder');
+    if (e.target === modal) {
+        cerrarModal();
+    }
+});
+
+// Cerrar modal con tecla Escape
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        cerrarModal();
+    }
 });
 </script>
 </body>

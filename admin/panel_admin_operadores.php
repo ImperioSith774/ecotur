@@ -13,10 +13,7 @@ $inicial_admin = strtoupper(substr($nombre_admin, 0, 1));
 
 $operadores = [];
 try {
-    $sql = "SELECT id_perfil, id_usuario, municipio, descripcion_bio, telefono_contacto, 
-                   foto_url, validado, created_at, nombre_completo, email
-            FROM V_Resumen_Operador
-            ORDER BY created_at DESC";
+    $sql = "SELECT * FROM V_Resumen_Operador ORDER BY created_at DESC";
     $resultado = $conn->query($sql);
     while ($fila = $resultado->fetch_assoc()) {
         $operadores[] = $fila;

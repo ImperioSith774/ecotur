@@ -670,7 +670,7 @@ body {
     transition: background-color 0.2s;
 }
 .btn-enviar:hover {
-    background-color: var(--color-primario);
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%); 
 }
 
 .btn-cancelar {
@@ -724,6 +724,16 @@ body {
     color: var(--color-error);
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(231, 76, 60, 0.15);
+}
+
+.btn-enviar {
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%); 
+    color: white;
+}
+
+.btn-enviar:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
 }
 
 .logout-btn box-icon {
