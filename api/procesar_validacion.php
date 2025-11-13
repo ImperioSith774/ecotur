@@ -8,9 +8,12 @@ if (!isset($_SESSION['id_admin']) || $_SESSION['rol_admin'] !== 'Admin') {
 }
 
 require_once '../components/query.php';
+
 require_once 'audit_helper.php';
-AuditoriaHelper::clear_vars();
-AuditoriaHelper::config_audit();
+$auditoria = new AuditoriaHelper();
+$auditoria->clear_vars();
+$auditoria->config_audit();
+
 $accion = $_GET['accion'] ?? '';
 $id_perfil_a_validar = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 

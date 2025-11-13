@@ -2,6 +2,11 @@
 session_start();
 require_once '../conexion.php';
 
+require_once 'audit_helper.php';
+$auditoria = new AuditoriaHelper();
+$auditoria->clear_vars();
+$auditoria->config_audit();
+
 function redirigir_con_error($mensaje) {
     $_SESSION['error_login'] = $mensaje;
     header("Location: ../auth_turista.php");

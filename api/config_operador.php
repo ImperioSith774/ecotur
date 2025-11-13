@@ -19,8 +19,9 @@ $id_perfil = $_SESSION['id_perfil_operador'];
 $accion = $_POST['accion'] ?? '';
 $sql_pdo = new Query(); 
 require_once 'audit_helper.php';
-AuditoriaHelper::clear_vars();
-AuditoriaHelper::config_audit();
+$auditoria = new AuditoriaHelper();
+$auditoria->clear_vars();
+$auditoria->config_audit();
 
 try {
     switch ($accion) {

@@ -11,8 +11,9 @@ if (!isset($_SESSION['id_usuario']) || $_SESSION['rol_usuario'] !== 'Operador') 
 // 3. Incluir la conexión a la base de datos
 require_once '../conexion.php';
 require_once 'audit_helper.php';
-AuditoriaHelper::clear_vars();
-AuditoriaHelper::config_audit();
+$auditoria = new AuditoriaHelper();
+$auditoria->clear_vars();
+$auditoria->config_audit();
 // 4. Obtener los datos de la URL (GET)
 $accion = $_GET['accion'] ?? '';
 $id_reserva = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);

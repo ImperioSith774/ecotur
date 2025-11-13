@@ -5,7 +5,9 @@ session_start();
 $sql = new Query();
 
 require_once 'audit_helper.php';
-AuditoriaHelper::config_audit($sql);
+$auditoria = new AuditoriaHelper();
+$auditoria->clear_vars();
+$auditoria->config_audit();
 
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $usuario = $sql->query("select * from usuarios where email = :i",[":i" => $_POST['email']])->fetch() ?? null;

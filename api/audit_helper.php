@@ -4,10 +4,10 @@ require_once __DIR__ . '/../components/query.php';
 
 class AuditoriaHelper {
     private $pdo;
-    private function __construct(){
+    public function __construct(){
         $this->pdo = new Query();
     }
-    public static function getClientIp() {
+    public function getClientIp() {
         $ip_keys = [
             'HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP', 'HTTP_CLIENT_IP',
             'HTTP_X_FORWARDED', 'HTTP_X_CLUSTER_CLIENT_IP', 'HTTP_FORWARDED_FOR',
@@ -27,15 +27,15 @@ class AuditoriaHelper {
         return $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
     }
     
-    public static function getUserAgent() {
+    public function getUserAgent() {
         return $_SERVER['HTTP_USER_AGENT'] ?? 'Desconocido';
     }
     
-    public static function clear_vars(){
+    public function clear_vars(){
         $this->pdo->query("call sp_LimpiarContextoAuditoria");
     }
 
-    public static function config_audit($id_usuario = null, $usuario = null, $tipo_usuario = null) {
+    public function config_audit($id_usuario = null, $usuario = null, $tipo_usuario = null) {
         try {
             $ip = self::getClientIp();
             $user_agent = self::getUserAgent();
@@ -62,7 +62,7 @@ class AuditoriaHelper {
             return false;
         }
     }
-    public static function register($accion, $tabla_afectada, $id_registro = null, $descripcion = '', $valores_anteriores = null, $valores_nuevos = null, $estado = 'EXITOSO', $detalles_error = null) {
+    public function register($accion, $tabla_afectada, $id_registro = null, $descripcion = '', $valores_anteriores = null, $valores_nuevos = null, $estado = 'EXITOSO', $detalles_error = null) {
         try {
             
             

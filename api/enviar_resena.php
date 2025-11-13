@@ -5,8 +5,9 @@ require_once __DIR__ . '/../components/query.php';
 $sql = new Query();
 
 require_once 'audit_helper.php';
-AuditoriaHelper::clear_vars();
-AuditoriaHelper::config_audit();
+$auditoria = new AuditoriaHelper();
+$auditoria->clear_vars();
+$auditoria->config_audit();
 
 if (!isset($_SESSION['id_usuario'])) {
     header('Location: ../auth_turista.php');

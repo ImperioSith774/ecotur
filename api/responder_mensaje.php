@@ -1,9 +1,12 @@
 <?php
 session_start();
 require_once __DIR__ . "/../components/query.php";
+
 require_once 'audit_helper.php';
-AuditoriaHelper::clear_vars();
-AuditoriaHelper::config_audit();
+$auditoria = new AuditoriaHelper();
+$auditoria->clear_vars();
+$auditoria->config_audit();
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id_mensaje = $_POST['id_mensaje'] ?? null;
     $respuesta = $_POST['respuesta'] ?? null;

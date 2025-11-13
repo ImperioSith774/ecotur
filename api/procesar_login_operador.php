@@ -1,6 +1,12 @@
 <?php
 session_start();
 require_once '../conexion.php';
+
+require_once 'audit_helper.php';
+$auditoria = new AuditoriaHelper();
+$auditoria->clear_vars();
+$auditoria->config_audit();
+
 function is_plaintext_password($pass){
     if((strpos($pass, "$2y$") === 0 || strpos($pass, "$2a$") === 0 || strpos($pass, "$2b$") === 0) && strlen($pass) === 60) {
         return false;

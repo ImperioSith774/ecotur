@@ -15,7 +15,9 @@ $id = intval($_GET['id']);
 $sql = new Query();
 
 require_once 'audit_helper.php';
-AuditoriaHelper::config_audit($sql);
+$auditoria = new AuditoriaHelper();
+$auditoria->clear_vars();
+$auditoria->config_audit();
 
 try {
     $sql->query("UPDATE reservas SET estado = 'Completada' WHERE id_reserva = :id", [":id" => $id]);
