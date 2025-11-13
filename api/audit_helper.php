@@ -5,7 +5,7 @@ require_once __DIR__ . '/../components/query.php';
 class AuditoriaHelper {
     private $pdo;
     private function __construct(){
-        $pdo = new Query();
+        $this->pdo = new Query();
     }
     public static function getClientIp() {
         $ip_keys = [
@@ -32,7 +32,7 @@ class AuditoriaHelper {
     }
     
     public static function clear_vars(){
-        $pdo->query("call sp_LimpiarContextoAuditoria");
+        $this->pdo->query("call sp_LimpiarContextoAuditoria");
     }
 
     public static function config_audit($id_usuario = null, $usuario = null, $tipo_usuario = null) {
@@ -44,7 +44,7 @@ class AuditoriaHelper {
             $usuario = $usuario ?? ($_SESSION['nombre_admin'] ?? ($_SESSION['nombre_usuario'] ?? 'Sistema'));
             $tipo_usuario = $tipo_usuario ?? ($_SESSION['rol_usuario'] ?? ($_SESSION['rol_admin'] ?? 'Sistema'));
             
-            $sql->query("SET 
+            $this->pdo->query("SET 
                 @auditoria_id_usuario = :id_usuario,
                 @auditoria_usuario = :usuario,
                 @auditoria_tipo_usuario = :tipo_usuario,
@@ -62,5 +62,30 @@ class AuditoriaHelper {
             return false;
         }
     }
+    public static function register($accion, $tabla_afectada, $id_registro = null, $descripcion = '', $valores_anteriores = null, $valores_nuevos = null, $estado = 'EXITOSO', $detalles_error = null) {
+        try {
+            
+            
+            $valores_anteriores_json = $valores_anteriores ? json_encode($valores_anteriores) : null;
+            $valores_nuevos_json = $valores_nuevos ? json_encode($valores_nuevos) : null;
+
+            $this->pdo->query("CALL sp_RegistrarAuditoria(:a, :b, :c, :d, :f, :g, :h, :i)", [
+                ":" => $accion, 
+                ":" => $tabla_afectada, 
+                ":" => $id_registro,
+                ":" => $valores_anteriores_json, 
+                ":" => $valores_nuevos_json,
+                ":" => $descripcion, 
+                ":" => $estado, 
+                ":" => $detalles_error
+            ]);
+            
+            return true;
+        } catch (Exception $e) {
+            error_log("Error en auditoría manual: " . $e->getMessage());
+            return false;
+        }
+    }
 }
+
 ?>

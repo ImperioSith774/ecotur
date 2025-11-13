@@ -2,7 +2,9 @@
 session_start();
 
 require_once '../conexion.php';
-
+require_once 'audit_helper.php';
+AuditoriaHelper::clear_vars();
+AuditoriaHelper::config_audit();
 function redirigir_con_error($mensaje) {
     $_SESSION['error_admin_login'] = $mensaje;
     header("Location: ../admin/auth_admin.php"); 
