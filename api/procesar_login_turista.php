@@ -48,15 +48,20 @@ try {
     $usuario = $resultado->fetch_assoc();
     $stmt->close();
 
+    $ahora = new DateTime();
+    $fecha_bloqueo = new DateTime($usuario['cuenta_bloqueada_hasta']);
+
     // Si tiene bloqueo de cuenta (misma lógica que operador)
     if (!empty($usuario['cuenta_bloqueada_hasta'])) {
-        $ahora = new DateTime();
-        $fecha_bloqueo = new DateTime($usuario['cuenta_bloqueada_hasta']);
         if ($ahora < $fecha_bloqueo) {
             redirigir_con_error("Cuenta bloqueada. Intente de nuevo más tarde.");
         }
     }
 
+    if($usuario['intentos_fallidos'] >= 3 && $fecha_bloqueo > $ahora){
+        redirigir_con_error("Cuenta bloqueada. Intente de nuevo más tarde.");
+    }
+    
     $hashed_password = hash_password($usuario['hash_password']);
     if(is_plaintext_password($hashed_password)){
         $stmt = $conn->prepare("UPDATE usuarios set hash_password = ? WHERE email = ? AND rol = 'Operador'");

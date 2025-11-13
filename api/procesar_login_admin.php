@@ -1,11 +1,11 @@
 <?php
 session_start();
-// 1. Incluir la conexión (subir dos niveles)
+
 require_once '../conexion.php';
 
 function redirigir_con_error($mensaje) {
-    $_SESSION['error_admin_login'] = $mensaje; // Sesión de error de ADMIN
-    header("Location: ../admin/auth_admin.php"); // Redirigir al login de ADMIN
+    $_SESSION['error_admin_login'] = $mensaje;
+    header("Location: ../admin/auth_admin.php"); 
     exit;
 }
 
@@ -71,13 +71,12 @@ try {
         $stmt_reset->execute();
         $stmt_reset->close();
         
-        // 5. Crear sesión de ADMIN
         session_regenerate_id(true);
-        $_SESSION['id_admin'] = $usuario['id_usuario']; // Usamos un nombre de sesión distinto
+        $_SESSION['id_admin'] = $usuario['id_usuario']; 
         $_SESSION['nombre_admin'] = $usuario['nombre_completo'];
+        $_SESSION['email'] = $usuario['email'];
         $_SESSION['rol_admin'] = $usuario['rol'];
         
-        // Redirigir al panel de administrador (que haremos después)
         header("Location: ../admin/panel_admin.php"); 
         exit;
 

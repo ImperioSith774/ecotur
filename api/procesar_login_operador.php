@@ -43,11 +43,11 @@ try {
     }
     $usuario = $resultado->fetch_assoc();
     $stmt->close();
+    $fecha_bloqueo = new DateTime($usuario['cuenta_bloqueada_hasta']);
 
+    $ahora = new DateTime();
     // 2. VERIFICAR BLOQUEO PRIMERO (LÓGICA CORREGIDA)
     if ($usuario['cuenta_bloqueada_hasta'] != NULL) {
-        $ahora = new DateTime();
-        $fecha_bloqueo = new DateTime($usuario['cuenta_bloqueada_hasta']);
         
         if ($ahora < $fecha_bloqueo) {
             // La cuenta AÚN ESTÁ BLOQUEADA. Detener todo y mostrar error.
@@ -56,6 +56,11 @@ try {
         // Si la hora actual es MAYOR, el bloqueo expiró, por lo que
         // permitimos que el script continúe y verifique la contraseña.
     }
+
+    if($usuario['intentos_fallidos'] >= 3 && $fecha_bloqueo > $ahora){
+        redirigir_con_error("Cuenta bloqueada. Intente de nuevo más tarde.");
+    }
+
     // 3. Si no está bloqueado, VERIFICAR CONTRASEÑA
     
 

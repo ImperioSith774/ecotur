@@ -7,10 +7,8 @@ if (!isset($_SESSION['id_usuario']) || $_SESSION['rol_usuario'] !== 'Operador') 
     exit;
 }
 
-// 3. Incluir la conexión a la base de datos
 require_once __DIR__ . '/components/query.php';
 
-// 4. Obtener los datos del operador desde la sesión
 $id_usuario_logueado = $_SESSION['id_usuario'];
 $nombre_operador = htmlspecialchars($_SESSION['nombre_usuario']);
 $inicial_operador = strtoupper(substr($nombre_operador, 0, 1));
@@ -81,16 +79,16 @@ try {
                     <box-icon name='calendar' type='solid'></box-icon>
                     <span>Programación</span>
                 </a></li>
-                <li><a href="#">
+                <li><a href="panel_operador_config.php">
                     <box-icon name='cog' type='solid'></box-icon>
                     <span>Configuración</span>
                 </a></li>
             </ul>
         </nav>
         <div class="sidebar-footer">
-            <a href="logout.php">
-                <box-icon name='log-out' type='solid'></box-icon>
+            <a href="logout.php" class="logout-btn">
                 <span>Cerrar Sesión</span>
+                <box-icon name='exit' class="logout-arrow"></box-icon>
             </a>
         </div>
     </aside>

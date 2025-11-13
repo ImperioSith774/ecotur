@@ -1,0 +1,146 @@
+/* Estilos necesarios para el layout de la página de configuración */
+/* ----------------------------------------------------------- */
+
+/* Paleta de Colores de Referencia (Base: panel_operador.css) */
+:root {
+    --color-primario: #2c7873; 
+    --color-secundario: #00a878;
+    --color-fondo: #f8f9fa;
+    --color-superficie: #ffffff;
+    --color-texto-principal: #2d3436;
+    --color-texto-secundario: #636e72;
+    --color-borde: #e9ecef;
+    --color-exito: #27ae60;
+    --color-error: #e74c3c;
+    --radio-bordes: 15px;
+    --sombra-suave: 0 4px 20px rgba(44, 120, 115, 0.08);
+}
+
+/* 1. Layout de la Página */
+.config-grid {
+    display: grid;
+    /* Divide el espacio en dos columnas (para las tarjetas de Cuenta y Seguridad) */
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+/* Las tarjetas principales (ej. Perfil Público) deben ser de ancho completo */
+.config-card {
+    background-color: var(--color-superficie);
+    border-radius: var(--radio-bordes);
+    box-shadow: var(--sombra-suave);
+    padding: 25px;
+}
+
+.config-card.full-width {
+    grid-column: 1 / -1; /* Ocupa todo el ancho en el grid */
+}
+
+/* 2. Estilos Comunes del Formulario */
+.card-header {
+    margin-bottom: 20px; 
+    border-bottom: 1px solid var(--color-borde); 
+    padding-bottom: 10px;
+}
+.card-header h2 { 
+    font-size: 1.2rem; 
+    color: var(--color-texto-principal); 
+    margin: 0;
+}
+.card-header p { 
+    font-size: 0.9rem; 
+    color: var(--color-texto-secundario); 
+    margin-top: 5px; 
+}
+
+.input-group { 
+    margin-bottom: 15px; 
+} 
+
+.input-group label { 
+    display: block; 
+    font-weight: 500; 
+    color: var(--color-texto-secundario); 
+    font-size: 0.9rem; 
+    margin-bottom: 5px; 
+} 
+
+/* Estilo para inputs de texto, select y textarea */
+.input-group input, 
+.input-group select, 
+.input-group textarea { 
+    width: 100%; 
+    padding: 10px; 
+    border: 1px solid var(--color-borde); 
+    border-radius: 10px; 
+    font-size: 0.95rem; 
+    color: var(--color-texto-principal); 
+    outline: none; 
+    background-color: var(--color-superficie); 
+    transition: border-color 0.2s ease;
+} 
+
+.input-group input:focus, 
+.input-group select:focus, 
+.input-group textarea:focus { 
+    border-color: var(--color-primario); 
+    box-shadow: 0 0 0 3px rgba(44, 120, 115, 0.1);
+} 
+
+/* Diseño para los campos de Municipio/Teléfono */
+.form-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 15px; 
+    margin-bottom: 15px;
+}
+
+/* Estilos de botones y acciones */
+.form-actions { 
+    margin-top: 25px; 
+    text-align: right;
+}
+
+.btn-submit { 
+    padding: 12px 25px; 
+    border: none; 
+    border-radius: 10px; 
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);  
+    color: white; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: all 0.3s ease; 
+} 
+.btn-submit:hover { 
+    opacity: 0.9; 
+    transform: translateY(-1px);
+} 
+
+/* Estilos para Mensajes (reutilizados del panel) */
+.alert-box { 
+    padding: 10px; 
+    border-radius: 10px; 
+    margin-bottom: 15px; 
+    font-size: 0.9rem; 
+    text-align: center; 
+} 
+.alert-error { 
+    background-color: rgba(231, 76, 60, 0.1); 
+    color: var(--color-error); 
+    border: 1px solid rgba(231, 76, 60, 0.2); 
+} 
+.alert-success { 
+    background-color: rgba(39, 174, 96, 0.1); 
+    color: var(--color-exito); 
+    border: 1px solid rgba(39, 174, 96, 0.2); 
+} 
+
+/* Responsive Ajuste */
+@media (max-width: 992px) { 
+    .config-grid { 
+        grid-template-columns: 1fr; /* Apila las 2 columnas a 1 columna en tabletas */
+    } 
+    .form-grid {
+        grid-template-columns: 1fr; /* Apila los inputs pequeños en una columna en tabletas */
+    }
+}

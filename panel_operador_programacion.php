@@ -77,16 +77,16 @@ try {
                     <box-icon name='calendar' type='solid'></box-icon>
                     <span>Programación</span>
                 </a></li>
-                <li><a href="#">
+                <li><a href="panel_operador_config.php">
                     <box-icon name='cog' type='solid'></box-icon>
                     <span>Configuración</span>
                 </a></li>
             </ul>
         </nav>
         <div class="sidebar-footer">
-            <a href="logout.php">
-                <box-icon name='log-out' type='solid'></box-icon>
+            <a href="logout.php" class="logout-btn">
                 <span>Cerrar Sesión</span>
+                <box-icon name='exit' class="logout-arrow"></box-icon>
             </a>
         </div>
     </aside>

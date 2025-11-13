@@ -5,7 +5,7 @@ session_start();
 unset($_SESSION['id_admin']);
 unset($_SESSION['nombre_admin']);
 unset($_SESSION['rol_admin']);
-
+unset($_SESSION['email']);
 // Opcional: destruir todo si admin y usuario no comparten sesión
 // session_destroy();
 
