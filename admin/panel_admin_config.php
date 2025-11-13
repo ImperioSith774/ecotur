@@ -221,8 +221,8 @@ $conn->close();
         </nav>
         <div class="sidebar-footer">
             <a href="../api/logout_admin.php" class="logout-btn">
-                <box-icon name='log-out' type='solid'></box-icon>
                 <span>Cerrar Sesión</span>
+                <box-icon name='exit' class="logout-arrow"></box-icon>
             </a>
         </div>
     </aside>
