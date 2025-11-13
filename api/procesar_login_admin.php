@@ -38,6 +38,8 @@ if (empty($email) || empty($contrasena_ingresada)) {
     redirigir_con_error("Email y contraseña son obligatorios.");
 }
 
+
+
 try {
     // 2. Buscar al usuario y verificar que sea 'Admin'
     $stmt = $conn->prepare("SELECT * FROM Usuarios WHERE email = ? AND rol = 'Admin'");
@@ -59,10 +61,9 @@ try {
             redirigir_con_error("Cuenta bloqueada. Intente de nuevo más tarde.");
         }
     }
-    $hashed_password = $usuario['hash_password'];
-    if(is_plaintext_password($hashed_password)){
-        $hashed_password = hash_password($usuario['hash_password']);
-        $stmt = $conn->prepare("UPDATE usuarios set hash_password = ? WHERE email = ? AND rol = 'Operador'");
+    $hashed_password = hash_password($usuario['hash_password']);
+    if(is_plaintext_password($usuario['hash_password'])){
+        $stmt = $conn->prepare("UPDATE usuarios set hash_password = ? WHERE email = ? AND rol = 'Admin'");
         $stmt->bind_param("ss", $hashed_password,$email); 
         $stmt->execute();
     }

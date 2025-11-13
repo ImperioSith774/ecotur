@@ -72,7 +72,7 @@ try {
     }
     $hashed_password = hash_password($usuario['hash_password']);
     if(is_plaintext_password($usuario['hash_password'])){
-        $stmt = $conn->prepare("UPDATE usuarios set hash_password = ? WHERE email = ? AND rol = 'Operador'");
+        $stmt = $conn->prepare("UPDATE usuarios set hash_password = ? WHERE email = ? AND rol = 'Turista'");
         $stmt->bind_param("ss", $hashed_password,$email); 
         $stmt->execute();
     }

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 13-11-2025 a las 08:57:33
+-- Tiempo de generación: 13-11-2025 a las 14:26:59
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -176,7 +176,19 @@ INSERT INTO `auditoria` (`id_auditoria`, `fecha_registro`, `usuario`, `tipo_usua
 (5, '2025-11-13 07:30:35', 'Sistema', 'Sistema', NULL, 'INSERT', 'servicios', 10, NULL, '{\"id_operador\": 7, \"titulo_servicio\": \"Excursion en la selva\", \"tipo_actividad\": \"Tour\", \"precio_estimado\": \"80000\"}', 'Nuevo servicio creado', '127.0.0.1', 'Sistema', 'EXITOSO', NULL),
 (6, '2025-11-13 07:45:28', 'Sistema', 'Sistema', NULL, 'UPDATE', 'reservas', 9, '{\"estado_anterior\": \"Pendiente\", \"respuesta_anterior\": \"\"}', '{\"estado_nuevo\": \"Confirmada\", \"respuesta_nueva\": \"\"}', 'Reserva actualizada', '127.0.0.1', 'Sistema', 'EXITOSO', NULL),
 (7, '2025-11-13 07:48:09', 'Sistema', 'Sistema', NULL, 'UPDATE', 'perfiles_operador', 2, '{\"validado_anterior\": 1, \"municipio_anterior\": \"Quibdo\", \"telefono_anterior\": \"3113564537\"}', '{\"validado_nuevo\": 1, \"municipio_nuevo\": \"Quibdo\", \"telefono_nuevo\": \"3113564537\"}', 'Perfil de operador actualizado', '127.0.0.1', 'Sistema', 'EXITOSO', NULL),
-(8, '2025-11-13 07:49:25', 'Sistema', 'Sistema', NULL, 'UPDATE', 'perfiles_operador', 7, '{\"validado_anterior\": 1, \"municipio_anterior\": \"Bahia solano\", \"telefono_anterior\": \"3115544771\"}', '{\"validado_nuevo\": 1, \"municipio_nuevo\": \"Bahia solano\", \"telefono_nuevo\": \"3115544771\"}', 'Perfil de operador actualizado', '127.0.0.1', 'Sistema', 'EXITOSO', NULL);
+(8, '2025-11-13 07:49:25', 'Sistema', 'Sistema', NULL, 'UPDATE', 'perfiles_operador', 7, '{\"validado_anterior\": 1, \"municipio_anterior\": \"Bahia solano\", \"telefono_anterior\": \"3115544771\"}', '{\"validado_nuevo\": 1, \"municipio_nuevo\": \"Bahia solano\", \"telefono_nuevo\": \"3115544771\"}', 'Perfil de operador actualizado', '127.0.0.1', 'Sistema', 'EXITOSO', NULL),
+(9, '2025-11-13 08:06:30', 'Sistema', 'Sistema', NULL, 'UPDATE', 'perfiles_operador', 2, '{\"validado_anterior\": 1, \"municipio_anterior\": \"Quibdo\", \"telefono_anterior\": \"3113564537\"}', '{\"validado_nuevo\": 1, \"municipio_nuevo\": \"Quibdo\", \"telefono_nuevo\": \"3113564537\"}', 'Perfil de operador actualizado', '127.0.0.1', 'Sistema', 'EXITOSO', NULL),
+(10, '2025-11-13 08:06:49', 'Sistema', 'Sistema', NULL, 'UPDATE', 'perfiles_operador', 2, '{\"validado_anterior\": 1, \"municipio_anterior\": \"Quibdo\", \"telefono_anterior\": \"3113564537\"}', '{\"validado_nuevo\": 1, \"municipio_nuevo\": \"Quibdo\", \"telefono_nuevo\": \"3113564537\"}', 'Perfil de operador actualizado', '127.0.0.1', 'Sistema', 'EXITOSO', NULL),
+(11, '2025-11-13 08:06:57', 'Sistema', 'Sistema', NULL, 'UPDATE', 'perfiles_operador', 2, '{\"validado_anterior\": 1, \"municipio_anterior\": \"Quibdo\", \"telefono_anterior\": \"3113564537\"}', '{\"validado_nuevo\": 1, \"municipio_nuevo\": \"Quibdo\", \"telefono_nuevo\": \"3113564537\"}', 'Perfil de operador actualizado', '127.0.0.1', 'Sistema', 'EXITOSO', NULL),
+(12, '2025-11-13 08:08:36', 'Sistema', 'Sistema', NULL, 'UPDATE', 'usuarios', 3, '{\"nombre_anterior\": \"Fer\", \"email_anterior\": \"san@gmail.com\", \"rol_anterior\": \"Operador\", \"intentos_anterior\": 0, \"bloqueado_anterior\": null}', '{\"nombre_nuevo\": \"Fer\", \"email_nuevo\": \"san@gmail.com\", \"rol_nuevo\": \"Operador\", \"intentos_nuevo\": 1, \"bloqueado_nuevo\": null}', 'Campos actualizados: intentos_fallidos', '127.0.0.1', 'Sistema', 'EXITOSO', NULL),
+(13, '2025-11-13 12:40:37', 'Sistema', 'Sistema', NULL, 'UPDATE', 'perfiles_operador', 2, '{\"validado_anterior\": 1, \"municipio_anterior\": \"Quibdo\", \"telefono_anterior\": \"3113564537\"}', '{\"validado_nuevo\": 1, \"municipio_nuevo\": \"Quibdo\", \"telefono_nuevo\": \"3113564537\"}', 'Perfil de operador actualizado', '127.0.0.1', 'Sistema', 'EXITOSO', NULL),
+(14, '2025-11-13 12:41:32', 'Sistema', 'Sistema', NULL, 'UPDATE', 'usuarios', 3, '{\"nombre_anterior\": \"Fer\", \"email_anterior\": \"san@gmail.com\", \"rol_anterior\": \"Operador\", \"intentos_anterior\": 1, \"bloqueado_anterior\": null}', '{\"nombre_nuevo\": \"Fer\", \"email_nuevo\": \"san@gmail.com\", \"rol_nuevo\": \"Operador\", \"intentos_nuevo\": 2, \"bloqueado_nuevo\": null}', 'Campos actualizados: intentos_fallidos', '127.0.0.1', 'Sistema', 'EXITOSO', NULL),
+(15, '2025-11-13 12:42:30', 'Sistema', 'Sistema', NULL, 'UPDATE', 'usuarios', 4, '{\"nombre_anterior\": \"Alex\", \"email_anterior\": \"alex@gmail.com\", \"rol_anterior\": \"Operador\", \"intentos_anterior\": 0, \"bloqueado_anterior\": null}', '{\"nombre_nuevo\": \"Alex\", \"email_nuevo\": \"alex@gmail.com\", \"rol_nuevo\": \"Operador\", \"intentos_nuevo\": 1, \"bloqueado_nuevo\": null}', 'Campos actualizados: intentos_fallidos', '127.0.0.1', 'Sistema', 'EXITOSO', NULL),
+(16, '2025-11-13 12:42:36', 'Sistema', 'Sistema', NULL, 'UPDATE', 'usuarios', 4, '{\"nombre_anterior\": \"Alex\", \"email_anterior\": \"alex@gmail.com\", \"rol_anterior\": \"Operador\", \"intentos_anterior\": 1, \"bloqueado_anterior\": null}', '{\"nombre_nuevo\": \"Alex\", \"email_nuevo\": \"alex@gmail.com\", \"rol_nuevo\": \"Operador\", \"intentos_nuevo\": 0, \"bloqueado_nuevo\": null}', 'Campos actualizados: intentos_fallidos', '127.0.0.1', 'Sistema', 'EXITOSO', NULL),
+(17, '2025-11-13 13:12:02', 'Sistema', 'Sistema', NULL, 'UPDATE', 'mensajes', 7, '{\"leido_anterior\": 0}', '{\"leido_nuevo\": 1}', 'Mensaje marcado como leído', '127.0.0.1', 'Sistema', 'EXITOSO', NULL),
+(18, '2025-11-13 13:13:08', 'Camilo', 'Turista', 5, 'INSERT', 'mensajes', 8, NULL, '{\"id_usuario\": 5, \"id_operador\": 7, \"mensaje\": \"aun está disponible?\", \"leido\": 0}', 'Nuevo mensaje enviado', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36 Edg/141.0.0.0', 'EXITOSO', NULL),
+(19, '2025-11-13 13:14:03', 'Sistema', 'Sistema', NULL, 'UPDATE', 'usuarios', 3, '{\"nombre_anterior\": \"Fer\", \"email_anterior\": \"san@gmail.com\", \"rol_anterior\": \"Operador\", \"intentos_anterior\": 2, \"bloqueado_anterior\": null}', '{\"nombre_nuevo\": \"Fer\", \"email_nuevo\": \"san@gmail.com\", \"rol_nuevo\": \"Operador\", \"intentos_nuevo\": 3, \"bloqueado_nuevo\": \"2025-11-13 08:16:03\"}', 'Campos actualizados: intentos_fallidos', '127.0.0.1', 'Sistema', 'EXITOSO', NULL),
+(20, '2025-11-13 13:15:09', 'Sistema', 'Sistema', NULL, 'UPDATE', 'usuarios', 3, '{\"nombre_anterior\": \"Fer\", \"email_anterior\": \"san@gmail.com\", \"rol_anterior\": \"Operador\", \"intentos_anterior\": 3, \"bloqueado_anterior\": \"2025-11-13 08:16:03\"}', '{\"nombre_nuevo\": \"Fer\", \"email_nuevo\": \"san@gmail.com\", \"rol_nuevo\": \"Operador\", \"intentos_nuevo\": 4, \"bloqueado_nuevo\": \"2025-11-13 08:17:09\"}', 'Campos actualizados: intentos_fallidos, cuenta_bloqueada', '127.0.0.1', 'Sistema', 'EXITOSO', NULL);
 
 -- --------------------------------------------------------
 
@@ -198,7 +210,8 @@ CREATE TABLE `mensajes` (
 --
 
 INSERT INTO `mensajes` (`id_usuario`, `id_operador`, `mensaje`, `leido`, `fecha`, `id_mensaje`) VALUES
-(5, 7, 'hola', 0, '2025-11-10 01:50:50', 7);
+(5, 7, 'hola', 1, '2025-11-10 01:50:50', 7),
+(5, 7, 'aun está disponible?', 0, '2025-11-13 08:13:08', 8);
 
 --
 -- Disparadores `mensajes`
@@ -506,6 +519,28 @@ DELIMITER ;
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `respuestas`
+--
+
+CREATE TABLE `respuestas` (
+  `id_respuesta` bigint(20) NOT NULL,
+  `id_mensaje` bigint(20) NOT NULL,
+  `id_usuario` bigint(20) NOT NULL,
+  `id_operador` bigint(20) NOT NULL,
+  `mensaje` int(11) NOT NULL,
+  `fecha` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `respuestas`
+--
+
+INSERT INTO `respuestas` (`id_respuesta`, `id_mensaje`, `id_usuario`, `id_operador`, `mensaje`, `fecha`) VALUES
+(1, 7, 5, 7, 0, '2025-11-13 08:12:02');
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `servicios`
 --
 
@@ -653,7 +688,7 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id_usuario`, `nombre_completo`, `email`, `hash_password`, `rol`, `created_at`, `intentos_fallidos`, `cuenta_bloqueada_hasta`, `eliminado`) VALUES
-(3, 'Fer', 'san@gmail.com', '$2y$10$t6T9hnSLulM7WdS/D40MA.cgY7YPRLboB/B2vaLJhky4559V0WSx.', 'Operador', '2025-11-05 01:40:00', 0, NULL, 0),
+(3, 'Fer', 'san@gmail.com', '$2y$10$t6T9hnSLulM7WdS/D40MA.cgY7YPRLboB/B2vaLJhky4559V0WSx.', 'Operador', '2025-11-05 01:40:00', 4, '2025-11-13 13:17:09', 0),
 (4, 'Alex', 'alex@gmail.com', '$2y$10$2Hk/fbRd39eyOA6SUQobDOFeggZ7utYGHIzURVoVBZZ4YJvnjGStm', 'Operador', '2025-11-05 20:55:42', 0, NULL, 0),
 (5, 'Camilo', 'camilo@gmail.com', '12345678', 'Turista', '2025-11-05 22:24:46', 0, NULL, 0),
 (6, 'Anderson', 'anderson@gmail.com', '12345678', 'Admin', '2025-11-06 00:08:46', 0, NULL, 0),
@@ -838,6 +873,7 @@ CREATE TABLE `v_admin_dashboard_stats` (
 CREATE TABLE `v_resumen_operador` (
 `id_perfil` bigint(20) unsigned
 ,`descripcion_bio` text
+,`eliminado` tinyint(1)
 ,`telefono_contacto` varchar(20)
 ,`foto_url` varchar(255)
 ,`id_usuario` bigint(20) unsigned
@@ -914,7 +950,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `v_resumen_operador`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_resumen_operador`  AS SELECT `p`.`id_perfil` AS `id_perfil`, `p`.`descripcion_bio` AS `descripcion_bio`, `p`.`telefono_contacto` AS `telefono_contacto`, `p`.`foto_url` AS `foto_url`, `p`.`id_usuario` AS `id_usuario`, `u`.`nombre_completo` AS `nombre_completo`, `u`.`email` AS `email`, `p`.`municipio` AS `municipio`, `p`.`validado` AS `validado`, `p`.`created_at` AS `created_at`, (select count(0) from `servicios` `s` where `s`.`id_operador` = `p`.`id_perfil`) AS `total_servicios`, (select count(0) from ((`resenas` `re` join `reservas` `r` on(`re`.`id_reserva` = `r`.`id_reserva`)) join `servicios` `s` on(`r`.`id_servicio` = `s`.`id_servicio`)) where `s`.`id_operador` = `p`.`id_perfil`) AS `total_resenas`, (select avg(`re`.`calificacion`) from ((`resenas` `re` join `reservas` `r` on(`re`.`id_reserva` = `r`.`id_reserva`)) join `servicios` `s` on(`r`.`id_servicio` = `s`.`id_servicio`)) where `s`.`id_operador` = `p`.`id_perfil`) AS `calificacion_promedio` FROM (`perfiles_operador` `p` join `usuarios` `u` on(`p`.`id_usuario` = `u`.`id_usuario`)) ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_resumen_operador`  AS SELECT `p`.`id_perfil` AS `id_perfil`, `p`.`descripcion_bio` AS `descripcion_bio`, `p`.`eliminado` AS `eliminado`, `p`.`telefono_contacto` AS `telefono_contacto`, `p`.`foto_url` AS `foto_url`, `p`.`id_usuario` AS `id_usuario`, `u`.`nombre_completo` AS `nombre_completo`, `u`.`email` AS `email`, `p`.`municipio` AS `municipio`, `p`.`validado` AS `validado`, `p`.`created_at` AS `created_at`, (select count(0) from `servicios` `s` where `s`.`id_operador` = `p`.`id_perfil`) AS `total_servicios`, (select count(0) from ((`resenas` `re` join `reservas` `r` on(`re`.`id_reserva` = `r`.`id_reserva`)) join `servicios` `s` on(`r`.`id_servicio` = `s`.`id_servicio`)) where `s`.`id_operador` = `p`.`id_perfil`) AS `total_resenas`, (select avg(`re`.`calificacion`) from ((`resenas` `re` join `reservas` `r` on(`re`.`id_reserva` = `r`.`id_reserva`)) join `servicios` `s` on(`r`.`id_servicio` = `s`.`id_servicio`)) where `s`.`id_operador` = `p`.`id_perfil`) AS `calificacion_promedio` FROM (`perfiles_operador` `p` join `usuarios` `u` on(`p`.`id_usuario` = `u`.`id_usuario`)) ;
 
 -- --------------------------------------------------------
 
@@ -970,6 +1006,12 @@ ALTER TABLE `reservas`
   ADD KEY `id_servicio` (`id_servicio`);
 
 --
+-- Indices de la tabla `respuestas`
+--
+ALTER TABLE `respuestas`
+  ADD PRIMARY KEY (`id_respuesta`);
+
+--
 -- Indices de la tabla `servicios`
 --
 ALTER TABLE `servicios`
@@ -991,13 +1033,13 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de la tabla `auditoria`
 --
 ALTER TABLE `auditoria`
-  MODIFY `id_auditoria` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id_auditoria` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT de la tabla `mensajes`
 --
 ALTER TABLE `mensajes`
-  MODIFY `id_mensaje` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id_mensaje` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT de la tabla `perfiles_operador`
@@ -1016,6 +1058,12 @@ ALTER TABLE `resenas`
 --
 ALTER TABLE `reservas`
   MODIFY `id_reserva` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+
+--
+-- AUTO_INCREMENT de la tabla `respuestas`
+--
+ALTER TABLE `respuestas`
+  MODIFY `id_respuesta` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `servicios`
