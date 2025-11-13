@@ -186,10 +186,11 @@ $conn->close();
         let servicios_publicos = view_services;
         const grid = document.getElementById("servicesGrid");
         document.addEventListener("DOMContentLoaded", function() {
+
             load_services();
         });
         function load_services(){
-            console.log(servicios_publicos);
+            servicios_publicos.filter(sp => !sp.eliminado);
             if (error_carga) {
                 grid.innerHTML = `
                     <p style="color: red; grid-column: 1 / -1; text-align: center;">
