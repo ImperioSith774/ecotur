@@ -149,7 +149,7 @@ function obtenerIconoEstado($estado) {
                 <i class="fas fa-calendar-times"></i>
                 <h2>No tienes reservas aún</h2>
                 <p>Comienza a explorar y reservar experiencias únicas en el Chocó</p>
-                <a href="index_turista.php" class="btn btn-primary">
+                <a href="index.php" class="btn btn-primary">
                     <i class="fas fa-search"></i>
                     Explorar Servicios
                 </a>
