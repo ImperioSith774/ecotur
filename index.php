@@ -180,7 +180,7 @@ $conn->close();
     
 </section>
 
-    <script>
+    <script> 
         const error_carga = null;
         let view_services = <?= json_encode($servicios_publicos) ?>;;
         let servicios_publicos = view_services;

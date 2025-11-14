@@ -180,6 +180,7 @@ $conn->close();
         <div class="sidebar-header">Admin Chocó Ecotur</div>
         <nav class="sidebar-nav">
             <ul>
+                <li><a href="panel_admin_resumen.php"><box-icon name='analyse' type='solid'></box-icon><span>Resumen</span></a></li>
                 <li><a href="panel_admin.php"><box-icon type='solid' name='dashboard'></box-icon><span>Dashboard</span></a></li>
                 <li><a href="panel_admin_operadores.php"><box-icon name='user-check' type='solid'></box-icon><span>Operadores</span></a></li>
                 <li><a href="panel_admin_servicios.php"><box-icon name='briefcase-alt-2' type='solid'></box-icon><span>Servicios</span></a></li>

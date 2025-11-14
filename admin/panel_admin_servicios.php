@@ -255,6 +255,7 @@ $municipios = $conn->query("SELECT DISTINCT municipio FROM v_servicios_publicos 
         </div>
         <nav class="sidebar-nav">
             <ul>
+                <li><a href="panel_admin_resumen.php"><box-icon name='archive' type='solid'></box-icon><span>Resumen</span></a></li>
                 <li><a href="panel_admin.php">
                     <box-icon type='solid' name='dashboard'></box-icon>
                     <span>Dashboard</span>

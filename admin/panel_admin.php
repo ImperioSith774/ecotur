@@ -51,6 +51,7 @@ $conn->close();
         </div>
         <nav class="sidebar-nav">
             <ul>
+                <li><a href="panel_admin_resumen.php"><box-icon name='analyse' type='solid'></box-icon><span>Resumen</span></a></li>
                 <li><a href="panel_admin.php" class="active">
                     <box-icon type='solid' name='dashboard'></box-icon>
                     <span>Dashboard</span>
