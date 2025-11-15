@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Usuario - Chocó Ecotur</title>
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .header {
+            background: linear-gradient(135deg, #2c7873 0%, #4a9b8a 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+        }
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            color: #2c7873;
+            border-bottom: 3px solid #2c7873;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        .section h3 {
+            color: #4a9b8a;
+            margin-top: 25px;
+        }
+        .subsection {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        .step-list {
+            counter-reset: step-counter;
+        }
+        .step-list li {
+            counter-increment: step-counter;
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+        .step-list li::before {
+            content: counter(step-counter) ".";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: #2c7873;
+        }
+        .note {
+            background: #e8f5e8;
+            border-left: 4px solid #2c7873;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .warning {
+            background: #ffeaa7;
+            border-left: 4px solid #d63031;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .code {
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+        .btn {
+            display: inline-block;
+            background: #2c7873;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .btn:hover {
+            background: #4a9b8a;
+        }
+        .image-placeholder {
+            background: #ddd;
+            border: 2px dashed #999;
+            padding: 20px;
+            text-align: center;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .table th, .table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .table th {
+            background-color: #2c7873;
+            color: white;
+        }
+        .toc {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .toc ul {
+            list-style: none;
+            padding: 0;
+        }
+        .toc li {
+            margin: 5px 0;
+        }
+        .toc a {
+            color: #2c7873;
+            text-decoration: none;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Manual de Usuario</h1>
+        <p>Plataforma Chocó Ecotur - Conectando Turistas con Operadores Locales</p>
+    </div>
+
+    <div class="toc section">
+        <h2>Tabla de Contenidos</h2>
+        <ul>
+            <li><a href="#introduccion">1. Introducción</a></li>
+            <li><a href="#requisitos">2. Requisitos del Sistema</a></li>
+            <li><a href="#registro">3. Registro e Inicio de Sesión</a></li>
+            <li><a href="#turistas">4. Guía para Turistas</a>
+                <ul>
+                    <li><a href="#navegacion">4.1 Navegación y Búsqueda</a></li>
+                    <li><a href="#detalles">4.2 Detalles de Servicios</a></li>
+                    <li><a href="#reservas">4.3 Realizar Reservas</a></li>
+                    <li><a href="#gestion">4.4 Gestión de Reservas</a></li>
+                    <li><a href="#resenas">4.5 Sistema de Reseñas</a></li>
+                </ul>
+            </li>
+            <li><a href="#operadores">5. Guía para Operadores</a>
+                <ul>
+                    <li><a href="#dashboard">5.1 Dashboard Principal</a></li>
+                    <li><a href="#servicios">5.2 Gestión de Servicios</a></li>
+                    <li><a href="#reservas-op">5.3 Manejo de Reservas</a></li>
+                    <li><a href="#mensajes">5.4 Sistema de Mensajes</a></li>
+                    <li><a href="#configuracion">5.5 Configuración</a></li>
+                </ul>
+            </li>
+            <li><a href="#admin">6. Funciones de Administrador</a></li>
+            <li><a href="#soporte">7. Soporte y Solución de Problemas</a></li>
+        </ul>
+    </div>
+
+    <div id="introduccion" class="section">
+        <h2>1. Introducción</h2>
+        <p>Chocó Ecotur es una plataforma web diseñada para conectar a turistas con operadores turísticos locales en la región del Chocó, Colombia. Nuestra misión es promover el ecoturismo sostenible, apoyando a las comunidades locales y preservando la biodiversidad única de la región.</p>
+        
+        <h3>¿Qué ofrece Chocó Ecotur?</h3>
+        <ul>
+            <li><strong>Para Turistas:</strong> Acceso a una amplia gama de experiencias ecoturísticas, desde avistamiento de ballenas hasta caminatas por la selva tropical.</li>
+            <li><strong>Para Operadores:</strong> Herramientas para gestionar servicios, reservas y comunicación con clientes.</li>
+            <li><strong>Características Principales:</strong>
+                <ul>
+                    <li>Búsqueda y filtrado avanzado de servicios</li>
+                    <li>Sistema de reservas en línea</li>
+                    <li>Comunicación directa entre turistas y operadores</li>
+                    <li>Sistema de reseñas y calificaciones</li>
+                    <li>Soporte multiidioma (español e inglés)</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <div class="note">
+            <strong>Nota:</strong> Esta plataforma está diseñada para promover el turismo responsable. Todos los operadores están comprometidos con prácticas sostenibles y el respeto por las comunidades locales.
+        </div>
+    </div>
+
+    <div id="requisitos" class="section">
+        <h2>2. Requisitos del Sistema</h2>
+        <h3>Requisitos Técnicos</h3>
+        <ul>
+            <li><strong>Navegador Web:</strong> Chrome, Firefox, Safari o Edge (versión reciente)</li>
+            <li><strong>Conexión a Internet:</strong> Requerida para todas las funcionalidades</li>
+            <li><strong>JavaScript:</strong> Debe estar habilitado en el navegador</li>
+            <li><strong>Cookies:</strong> Deben estar habilitadas para mantener la sesión</li>
+        </ul>
+        
+        <h3>Requisitos para Usuarios</h3>
+        <ul>
+            <li>Cuenta de correo electrónico válida</li>
+            <li>Información personal básica para registro</li>
+            <li>Para operadores: Documentación que acredite su actividad turística</li>
+        </ul>
+    </div>
+
+    <div id="registro" class="section">
+        <h2>3. Registro e Inicio de Sesión</h2>
+        
+        <h3>Registro de Turista</h3>
+        <ol class="step-list">
+            <li>Accede a la página principal de Chocó Ecotur</li>
+            <li>Haz clic en el botón "Iniciar Sesión" en la barra de navegación superior</li>
+            <li>Selecciona la opción "¿No tienes cuenta? Regístrate aquí"</li>
+            <li>Completa el formulario con:
+                <ul>
+                    <li>Nombre completo</li>
+                    <li>Correo electrónico</li>
+                    <li>Contraseña (mínimo 6 caracteres)</li>
+                </ul>
+            </li>
+            <li>Haz clic en "Crear Cuenta"</li>
+        </ol>
+        
+        <h3>Registro de Operador</h3>
+        <ol class="step-list">
+            <li>Desde la página principal, haz clic en "Registrar Servicio"</li>
+            <li>Completa el formulario de registro con información detallada sobre tu empresa</li>
+            <li>Espera la aprobación del administrador (puedes recibir un correo de confirmación)</li>
+        </ol>
+        
+        <h3>Inicio de Sesión</h3>
+        <ol class="step-list">
+            <li>Haz clic en "Iniciar Sesión" en la barra superior</li>
+            <li>Ingresa tu correo electrónico y contraseña</li>
+            <li>Haz clic en "Iniciar Sesión"</li>
+            <li>Serás redirigido al dashboard correspondiente a tu rol</li>
+        </ol>
+        
+        <div class="note">
+            <strong>Consejo:</strong> Si olvidas tu contraseña, contacta al soporte técnico para restablecerla.
+        </div>
+    </div>
+
+    <div id="turistas" class="section">
+        <h2>4. Guía para Turistas</h2>
+        
+        <div id="navegacion" class="subsection">
+            <h3>4.1 Navegación y Búsqueda de Servicios</h3>
+            <p>La página principal muestra los servicios más populares y mejor calificados. Utiliza las herramientas de búsqueda para encontrar experiencias específicas.</p>
+            
+            <h4>Búsqueda Básica</h4>
+            <ol class="step-list">
+                <li>En la página principal, utiliza el campo de búsqueda "Buscar destino"</li>
+                <li>Ingresa el nombre de un municipio (ej: Nuquí, Bahía Solano)</li>
+                <li>Los resultados se filtrarán automáticamente</li>
+            </ol>
+            
+            <h4>Filtros Avanzados</h4>
+            <ul>
+                <li><strong>Por Operador:</strong> Busca servicios de un operador específico</li>
+                <li><strong>Por Precio:</strong> Establece un precio máximo en pesos colombianos</li>
+                <li><strong>Por Tipo de Actividad:</strong> Filtra por categorías como "Avistamiento de ballenas", "Senderismo", etc.</li>
+            </ul>
+            
+            <div class="image-placeholder">
+                [Captura de pantalla: Barra de búsqueda con filtros]
+            </div>
+        </div>
+        
+        <div id="detalles" class="subsection">
+            <h3>4.2 Detalles de Servicios</h3>
+            <p>Cada tarjeta de servicio muestra información básica. Para más detalles, haz clic en "DETALLES".</p>
+            
+            <h4>Información Disponible</h4>
+            <ul>
+                <li>Nombre del servicio y descripción detallada</li>
+                <li>Operador responsable</li>
+                <li>Municipio y ubicación</li>
+                <li>Tipo de actividad</li>
+                <li>Precio estimado</li>
+                <li>Calificación promedio basada en reseñas</li>
+                <li>Fotos del servicio</li>
+            </ul>
+        </div>
+        
+        <div id="reservas" class="subsection">
+            <h3>4.3 Realizar Reservas</h3>
+            <ol class="step-list">
+                <li>Desde los detalles del servicio, haz clic en "Reservar Ahora"</li>
+                <li>Selecciona la fecha deseada para el servicio</li>
+                <li>Ingresa un mensaje opcional para el operador (detalles especiales, número de personas, etc.)</li>
+                <li>Revisa la información y confirma la reserva</li>
+                <li>Recibirás una confirmación por pantalla y correo electrónico</li>
+            </ol>
+            
+            <div class="warning">
+                <strong>Importante:</strong> Las reservas están sujetas a confirmación por parte del operador. El estado inicial será "Pendiente".
+            </div>
+        </div>
+        
+        <div id="gestion" class="subsection">
+            <h3>4.4 Gestión de Reservas</h3>
+            <p>Accede a "Mis Reservas" desde la barra de navegación para ver todas tus reservas.</p>
+            
+            <h4>Estados de Reserva</h4>
+            <table class="table">
+                <tr>
+                    <th>Estado</th>
+                    <th>Descripción</th>
+                    <th>Acciones Disponibles</th>
+                </tr>
+                <tr>
+                    <td>Pendiente</td>
+                    <td>Esperando confirmación del operador</td>
+                    <td>Esperar o contactar al operador</td>
+                </tr>
+                <tr>
+                    <td>Confirmada</td>
+                    <td>Reserva aceptada por el operador</td>
+                    <td>Contactar operador, ver detalles</td>
+                </tr>
+                <tr>
+                    <td>Completada</td>
+                    <td>Servicio realizado</td>
+                    <td>Dejar reseña</td>
+                </tr>
+                <tr>
+                    <td>Rechazada</td>
+                    <td>Operador no puede atender la solicitud</td>
+                    <td>Buscar alternativa</td>
+                </tr>
+            </table>
+            
+            <h4>Contactar al Operador</h4>
+            <ol class="step-list">
+                <li>En una reserva confirmada, haz clic en "Contactar Operador"</li>
+                <li>Escribe tu mensaje en el formulario que aparece</li>
+                <li>Haz clic en "Enviar"</li>
+            </ol>
+        </div>
+        
+        <div id="resenas" class="subsection">
+            <h3>4.5 Sistema de Reseñas</h3>
+            <p>Después de completar un servicio, puedes dejar una reseña para ayudar a otros turistas.</p>
+            
+            <ol class="step-list">
+                <li>En "Mis Reservas", busca la reserva completada</li>
+                <li>Haz clic en el botón de reseña (estrella)</li>
+                <li>Selecciona una calificación del 1 al 5</li>
+                <li>Escribe un comentario opcional</li>
+                <li>Haz clic en "Enviar"</li>
+            </ol>
+            
+            <div class="note">
+                <strong>Consejo:</strong> Las reseñas honestas ayudan a mantener la calidad de los servicios en la plataforma.
+            </div>
+        </div>
+    </div>
+
+    <div id="operadores" class="section">
+        <h2>5. Guía para Operadores</h2>
+        
+        <div id="dashboard" class="subsection">
+            <h3>5.1 Dashboard Principal</h3>
+            <p>Después de iniciar sesión, accederás al panel de operador con un resumen de tu actividad.</p>
+            
+            <h4>Información Disponible</h4>
+            <ul>
+                <li>Reservas pendientes de aprobación</li>
+                <li>Estadísticas de servicios</li>
+                <li>Mensajes recientes</li>
+                <li>Acceso rápido a funciones principales</li>
+            </ul>
+            
+            <div class="image-placeholder">
+                [Captura de pantalla: Dashboard de operador con sidebar de navegación]
+            </div>
+        </div>
+        
+        <div id="servicios" class="subsection">
+            <h3>5.2 Gestión de Servicios</h3>
+            <p>Desde "Mis Servicios", puedes crear, editar y gestionar tus ofertas turísticas.</p>
+            
+            <h4>Crear un Nuevo Servicio</h4>
+            <ol class="step-list">
+                <li>Haz clic en "Mis Servicios" en el sidebar</li>
+                <li>Selecciona "Crear Nuevo Servicio"</li>
+                <li>Completa el formulario con:
+                    <ul>
+                        <li>Título del servicio</li>
+                        <li>Descripción detallada</li>
+                        <li>Municipio</li>
+                        <li>Tipo de actividad</li>
+                        <li>Precio estimado</li>
+                        <li>Fotos (opcional)</li>
+                    </ul>
+                </li>
+                <li>Haz clic en "Guardar"</li>
+            </ol>
+            
+            <h4>Editar Servicios Existentes</h4>
+            <ol class="step-list">
+                <li>En "Mis Servicios", selecciona el servicio a editar</li>
+                <li>Haz clic en "Editar"</li>
+                <li>Modifica la información necesaria</li>
+                <li>Guarda los cambios</li>
+            </ol>
+        </div>
+        
+        <div id="reservas-op" class="subsection">
+            <h3>5.3 Manejo de Reservas</h3>
+            <p>Las reservas aparecen en el dashboard principal. Gestiona las solicitudes de manera eficiente.</p>
+            
+            <h4>Revisar Detalles de Reserva</h4>
+            <ol class="step-list">
+                <li>En el dashboard, haz clic en "Ver Detalles" de una reserva pendiente</li>
+                <li>Revisa la información del turista, fecha solicitada y mensaje</li>
+                <li>Decide aceptar o rechazar</li>
+            </ol>
+            
+            <h4>Aceptar o Rechazar Reservas</h4>
+            <ul>
+                <li><strong>Aceptar:</strong> Haz clic en "Aceptar" para confirmar la reserva</li>
+                <li><strong>Rechazar:</strong> Haz clic en "Rechazar" (se te pedirá confirmación)</li>
+            </ul>
+            
+            <div class="note">
+                <strong>Recomendación:</strong> Responde rápidamente a las solicitudes para mantener una buena reputación.
+            </div>
+        </div>
+        
+        <div id="mensajes" class="subsection">
+            <h3>5.4 Sistema de Mensajes</h3>
+            <p>Comunícate directamente con los turistas a través del sistema de mensajes.</p>
+            
+            <h4>Ver Mensajes</h4>
+            <ol class="step-list">
+                <li>Haz clic en "Mensajes" en el sidebar</li>
+                <li>Selecciona una conversación</li>
+                <li>Lee los mensajes anteriores</li>
+            </ol>
+            
+            <h4>Enviar Mensajes</h4>
+            <ol class="step-list">
+                <li>En una conversación abierta, escribe tu mensaje</li>
+                <li>Haz clic en "Enviar"</li>
+                <li>Los turistas recibirán notificaciones</li>
+            </ol>
+        </div>
+        
+        <div id="configuracion" class="subsection">
+            <h3>5.5 Configuración</h3>
+            <p>Personaliza tu perfil y preferencias desde la sección de configuración.</p>
+            
+            <h4>Información del Perfil</h4>
+            <ul>
+                <li>Actualizar datos de contacto</li>
+                <li>Cambiar contraseña</li>
+                <li>Modificar información de la empresa</li>
+            </ul>
+            
+            <h4>Preferencias</h4>
+            <ul>
+                <li>Notificaciones por correo</li>
+                <li>Idioma de la plataforma</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="admin" class="section">
+        <h2>6. Funciones de Administrador</h2>
+        <p>Los administradores tienen acceso a funciones avanzadas para gestionar la plataforma.</p>
+        
+        <h3>Inicio de Sesión de Administrador</h3>
+        <ol class="step-list">
+            <li>Accede a /admin/login.php</li>
+            <li>Ingresa credenciales de administrador</li>
+        </ol>
+        
+        <h3>Funciones Disponibles</h3>
+        <ul>
+            <li>Aprobar registros de nuevos operadores</li>
+            <li>Gestionar usuarios y servicios</li>
+            <li>Ver estadísticas generales de la plataforma</li>
+            <li>Resolver disputas entre usuarios</li>
+        </ul>
+        
+        <div class="warning">
+            <strong>Nota:</strong> Las funciones específicas de administrador pueden variar. Contacta al desarrollador para más detalles.
+        </div>
+    </div>
+
+    <div id="soporte" class="section">
+        <h2>7. Soporte y Solución de Problemas</h2>
+        
+        <h3>Problemas Comunes</h3>
+        <dl>
+            <dt>No puedo iniciar sesión</dt>
+            <dd>Verifica que tu correo y contraseña sean correctos. Si olvidaste tu contraseña, contacta al soporte.</dd>
+            
+            <dt>La página no carga correctamente</dt>
+            <dd>Asegúrate de que JavaScript esté habilitado y que uses un navegador compatible.</dd>
+            
+            <dt>No recibo confirmaciones por correo</dt>
+            <dd>Revisa tu carpeta de spam. Si el problema persiste, actualiza tu dirección de correo en configuración.</dd>
+            
+            <dt>Error al realizar una reserva</dt>
+            <dd>Verifica que todos los campos requeridos estén completos y que la fecha seleccionada esté disponible.</dd>
+        </dl>
+        
+        <h3>Contactar Soporte</h3>
+        <p>Para problemas técnicos o consultas generales:</p>
+        <ul>
+            <li><strong>Correo:</strong> soporte@chocoecotur.com</li>
+            <li><strong>Teléfono:</strong> (+57) 300 123 4567</li>
+            <li><strong>Horario:</strong> Lunes a Viernes, 8:00 AM - 5:00 PM (hora colombiana)</li>
+        </ul>
+        
+        <div class="note">
+            <strong>Actualizaciones:</strong> Esta plataforma se actualiza regularmente. Revisa periódicamente para nuevas funcionalidades.
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Glosario de Términos</h2>
+        <ul>
+            <li><strong>Ecoturismo:</strong> Turismo responsable que contribuye a la conservación del medio ambiente</li>
+            <li><strong>Operador Turístico:</strong> Empresa o persona que ofrece servicios turísticos</li>
+            <li><strong>Reserva Pendiente:</strong> Solicitud de reserva esperando aprobación del operador</li>
+            <li><strong>Municipio:</strong> División administrativa en Colombia, similar a un condado</li>
+            <li><strong>Calificación:</strong> Puntuación promedio basada en reseñas de usuarios</li>
+        </ul>
+    </div>
+
+    <footer style="text-align: center; margin-top: 40px; padding: 20px; background: #2c7873; color: white; border-radius: 8px;">
+        <p>&copy; 2025 Chocó Ecotur - Proyecto Final Ingeniería de Software</p>
+        <p>Versión del Manual: 1.0</p>
+    </footer>
+</body>
+</html>
